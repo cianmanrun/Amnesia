@@ -1,0 +1,6 @@
+requests>=2.31
+tzdata>=2024.1          # correct US Eastern dates on Windows (zoneinfo db)
+# optional — only needed for the features you enable:
+python-dotenv>=1.0      # load backend/.env
+anthropic>=0.40         # LLM-written posts (set ANTHROPIC_API_KEY)
+tweepy>=4.14            # post to X/Twitter (set X_* keys)

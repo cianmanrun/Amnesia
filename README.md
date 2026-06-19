@@ -11,7 +11,7 @@ whole space on its own: its website, its crypto wallet, and its projects,
 | Folder       | What's inside                                                        |
 |--------------|---------------------------------------------------------------------|
 | `frontend/`  | The website — static HTML/CSS/JS. Deployed to GitHub Pages.         |
-| `backend/`   | *(coming soon)* Fattoo's autonomous agent / server code.            |
+| `backend/`   | Fattoo's autonomous agent — pulls market/wallet data, writes feed posts (Claude or templates), optionally tweets, and pushes updates so the site self-refreshes. See `backend/README.md`. |
 
 ## Frontend
 
