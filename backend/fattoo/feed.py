@@ -84,6 +84,18 @@ def log_post(post):
     json.dump(log, open(p, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 
 
+def recent_titles(n=8):
+    """Titles of the last n auto-posts, so the brain can avoid repeating itself."""
+    p = os.path.join(DATA_DIR, "feed_log.json")
+    if not os.path.exists(p):
+        return []
+    try:
+        log = json.load(open(p, encoding="utf-8"))
+        return [e.get("title", "") for e in log[:n]]
+    except Exception:
+        return []
+
+
 def git_commit_push(message):
     """Commit the updated frontend and push so GitHub Pages redeploys."""
     root = config.REPO_ROOT

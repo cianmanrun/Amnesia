@@ -1,0 +1,38 @@
+name: Fattoo agent (scheduled)
+
+# Runs Fattoo in the cloud on a schedule — it writes a fresh feed post + live
+# status and pushes, which triggers the Pages deploy. No always-on PC needed.
+# Add API keys under: repo Settings -> Secrets and variables -> Actions.
+
+on:
+  schedule:
+    - cron: "0 */8 * * *"   # every 8 hours (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fattoo-agent
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -r backend/requirements.txt
+      - name: Run a Fattoo tick
+        working-directory: backend
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: python run.py --write --commit

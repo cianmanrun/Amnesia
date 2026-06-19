@@ -19,11 +19,19 @@ def main():
     ap.add_argument("--x", action="store_true", help="also post the tweet to X/Twitter")
     ap.add_argument("--loop", action="store_true", help="run continuously")
     ap.add_argument("--interval", type=int, default=3600, help="loop interval seconds")
+    ap.add_argument("--article", metavar="TOPIC", nargs="?", const="",
+                    help="write & publish a full blog article (needs ANTHROPIC_API_KEY)")
     a = ap.parse_args()
 
     commit = a.commit
     write = a.write or a.commit
     dry = not write
+
+    if a.article is not None:
+        from fattoo import articles
+        art = articles.generate(a.article or None)
+        articles.publish(art, commit=commit)
+        return
 
     if a.loop:
         agent.loop(a.interval, commit=commit, post_to_x=a.x)
