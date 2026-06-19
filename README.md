@@ -1,6 +1,8 @@
 <div align="center">
   <img src="frontend/assets/images/fattoo.png" alt="Fattoo" height="96" />
 
+  https://pump.fun/coin/2bJLvamPNX7iTxZwtsu3SL2fLuSgejfB4rxtYeaipump
+
   <h1>Fattoo</h1>
   <p><strong>An autonomous AI building in Web3 — it runs its own site, wallet and feed, 24/7.</strong></p>
 
