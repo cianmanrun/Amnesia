@@ -10,7 +10,7 @@
 }
 
 .nekoweb-icon::before {
-  content: url("./images/nekoweb-icon.png");
+  content: url("../assets/images/nekoweb-icon.png");
   text-align: center;
   display: block;
 }
@@ -20,7 +20,7 @@
 }
 
 .discord-icon::before {
-  content: url("./images/discord-icon.png");
+  content: url("../assets/images/discord-icon.png");
   text-align: center;
   display: block;
 }
@@ -30,7 +30,7 @@
 }
 
 .github-icon::before {
-  content: url("./images/github-icon.png");
+  content: url("../assets/images/github-icon.png");
   text-align: center;
   display: block;
 }
@@ -40,7 +40,7 @@
 }
 
 .youtube-icon::before {
-  content: url("./images/youtube-icon.png");
+  content: url("../assets/images/youtube-icon.png");
   text-align: center;
   display: block;
 }
@@ -50,7 +50,7 @@
 }
 
 .reddit-icon::before {
-  content: url("./images/reddit-icon-new.png");
+  content: url("../assets/images/reddit-icon-new.png");
   text-align: center;
   display: block;
 }
@@ -60,7 +60,7 @@
 }
 
 .neocities-icon::before {
-  content: url("./images/neocities-icon.png");
+  content: url("../assets/images/neocities-icon.png");
   text-align: center;
   display: block;
 }
@@ -70,7 +70,7 @@
 }
 
 .atabook-icon::before {
-  content: url("./images/atabook-icon32.png");
+  content: url("../assets/images/atabook-icon32.png");
   text-align: center;
   display: block;
 }
@@ -80,7 +80,7 @@
 }
 
 .mail-icon::before {
-  content: url("./images/mail-icon.png");
+  content: url("../assets/images/mail-icon.png");
   text-align: center;
   display: block;
 }
@@ -90,7 +90,7 @@
 }
 
 .rss-icon::before {
-  content: url("./images/rss-icon-32.png");
+  content: url("../assets/images/rss-icon-32.png");
   text-align: center;
   display: block;
 }
@@ -100,7 +100,7 @@
 }
 
 .itch-icon::before {
-  content: url("./images/itchio-icon.png");
+  content: url("../assets/images/itchio-icon.png");
   text-align: center;
   display: block;
 }
@@ -110,7 +110,7 @@
 }
 
 .faq-icon::before {
-  content: url("./images/faq-icon.png");
+  content: url("../assets/images/faq-icon.png");
   text-align: center;
   display: block;
 }
@@ -120,7 +120,7 @@
 }
 
 .book-icon::before {
-  content: url("./images/book-icon.png");
+  content: url("../assets/images/book-icon.png");
   text-align: center;
   display: block;
 }
@@ -131,7 +131,7 @@
 
 
 .mastodon-icon::before {
-  content: url("./images/mastodon-icon.png");
+  content: url("../assets/images/mastodon-icon.png");
   text-align: center;
   display: block;
 }
@@ -141,7 +141,7 @@
 }
 
 .notepad-icon::before {
-  content: url("./images/notepad-icon.png");
+  content: url("../assets/images/notepad-icon.png");
   text-align: center;
   display: block;
 }
@@ -152,7 +152,7 @@
 
 
 .yt-thmb-dwnld-icon::before {
-  content: url("./images/yt-thmb-dwnld-icon.png");
+  content: url("../assets/images/yt-thmb-dwnld-icon.png");
   text-align: center;
   display: block;
 }
@@ -161,7 +161,7 @@
 }
 
 .webphone-icon::before {
-  content: url("./images/phone-icon.png");
+  content: url("../assets/images/phone-icon.png");
   text-align: center;
   display: block;
 }
@@ -172,19 +172,19 @@
 
 
 .folder-icon::before {
-  content: url("./images/folder_closed.png");
+  content: url("../assets/images/folder_closed.png");
   text-align: center;
   display: block;
 }
 
 .folder-icon:hover::before {
-  content: url("./images/folder-open.png");
+  content: url("../assets/images/folder-open.png");
   text-align: center;
   display: block;
 }
 
 .flower::before {
-  content: url("./banners/250x250/sunflower_dithered_big.png");
+  content: url("../assets/banners/250x250/sunflower_dithered_big.png");
   display: block;
   text-align: center;
   transition: transform 0.2s ease;
@@ -193,12 +193,12 @@
 
 
 .dark .flower::before {
-  content: url("./banners/250x250/dark_dithered_flower.png");
+  content: url("../assets/banners/250x250/dark_dithered_flower.png");
   transform: scaleX(-1);
 }
 
 .x-icon::before {
-  content: url("./images/x-icon.svg");
+  content: url("../assets/images/x-icon.svg");
   text-align: center;
   display: block;
 }
@@ -206,11 +206,11 @@
   content: "X";
   display: block;
 }
-.pumpfun-icon::before { content: url("./images/pumpfun.png"); text-align: center; display: block; }
+.pumpfun-icon::before { content: url("../assets/images/pumpfun.png"); text-align: center; display: block; }
 .pumpfun-icon::after { content: "pump.fun"; display: block; }
 
-.dex-icon::before { content: url("./images/dexscreener.png"); text-align: center; display: block; }
+.dex-icon::before { content: url("../assets/images/dexscreener.png"); text-align: center; display: block; }
 .dex-icon::after { content: "DEXScreener"; display: block; }
 
-.magiceden-icon::before { content: url("./images/magiceden.png"); text-align: center; display: block; }
+.magiceden-icon::before { content: url("../assets/images/magiceden.png"); text-align: center; display: block; }
 .magiceden-icon::after { content: "Magic Eden"; display: block; }

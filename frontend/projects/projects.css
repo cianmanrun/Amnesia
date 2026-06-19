@@ -51,7 +51,7 @@ input[type="radio"] {
 
 
 .arduino-icon::before {
-  content: url("../images/arduino.png");
+  content: url("../assets/images/arduino.png");
   text-align: center;
   display: block;
 }
@@ -61,7 +61,7 @@ input[type="radio"] {
 }
 
 .rust-icon::before {
-  content: url("../images/ferris.png");
+  content: url("../assets/images/ferris.png");
 }
 .rust-icon::after {
   content: "Rust";
@@ -70,7 +70,7 @@ input[type="radio"] {
 
 
 .gpl3-icon::before {
-  content: url("../images/gplv3-or-later-sm.png");
+  content: url("../assets/images/gplv3-or-later-sm.png");
 }
 .gpl3-icon::after {
   content: "GNU GPL";
@@ -78,7 +78,7 @@ input[type="radio"] {
 }
 
 .rss-icon::before {
-  content: url("../images/rss-icon.png");
+  content: url("../assets/images/rss-icon.png");
 }
 .rss-icon::after {
   content: "RSS";
@@ -86,7 +86,7 @@ input[type="radio"] {
 }
 
 .rustic-bitmap-icon::before {
-  content: url("../buttons/my_buttons/rustic_bitmap.png");
+  content: url("../assets/buttons/my_buttons/rustic_bitmap.png");
 }
 .rustic-bitmap-icon::after {
   content: "rustic_bitmap";
@@ -94,7 +94,7 @@ input[type="radio"] {
 }
 
 .steganography-icon::before {
-  content: url("../buttons/steganography.png");
+  content: url("../assets/buttons/steganography.png");
 }
 .steganography-icon::after {
   content: "Steganography";
@@ -102,7 +102,7 @@ input[type="radio"] {
 }
 
 .tui-icon::before {
-  content: url("../images/terminal.png");
+  content: url("../assets/images/terminal.png");
 }
 .tui-icon::after {
   content: "TUI";
@@ -110,7 +110,7 @@ input[type="radio"] {
 }
 
 .ssg-icon::before {
-  content: url("../images/html.png");
+  content: url("../assets/images/html.png");
 }
 .ssg-icon::after {
   content: "SSG";
@@ -118,7 +118,7 @@ input[type="radio"] {
 }
 
 .dev-tools-icon::before {
-  content: url("../images/keyboard.png");
+  content: url("../assets/images/keyboard.png");
 }
 .dev-tools-icon::after {
   content: "Developer Tools";
@@ -126,7 +126,7 @@ input[type="radio"] {
 }
 
 .cpp-icon::before {
-  content: url("../images/cpp-icon.png");
+  content: url("../assets/images/cpp-icon.png");
 }
 .cpp-icon::after {
   content: "C++";
@@ -134,7 +134,7 @@ input[type="radio"] {
 }
 
 .tic-80-icon::before {
-  content: url("../images/tic-80-icon.png");
+  content: url("../assets/images/tic-80-icon.png");
 }
 .tic-80-icon::after {
   content: "TIC-80";
@@ -142,7 +142,7 @@ input[type="radio"] {
 }
 
 .lua-icon::before {
-  content: url("../images/lua-icon.png");
+  content: url("../assets/images/lua-icon.png");
 }
 .lua-icon::after {
   content: "Lua";
@@ -150,7 +150,7 @@ input[type="radio"] {
 }
 
 .cryptography-icon::before {
-  content: url("../images/lock.png");
+  content: url("../assets/images/lock.png");
 }
 .cryptography-icon::after {
   content: "Cryptography";
@@ -158,7 +158,7 @@ input[type="radio"] {
 }
 
 .javascript-icon::before {
-  content: url("../images/js-icon-2.png");
+  content: url("../assets/images/js-icon-2.png");
 }
 .javascript-icon::after {
   content: "JavaScript";
