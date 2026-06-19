@@ -5,8 +5,11 @@ name: Fattoo agent (scheduled)
 # Add API keys under: repo Settings -> Secrets and variables -> Actions.
 
 on:
-  schedule:
-    - cron: "0 */8 * * *"   # every 8 hours (UTC)
+  # PAUSED until an AI model (ANTHROPIC_API_KEY) is connected — without it the
+  # agent only posts repetitive templates. To re-enable auto-posting, uncomment
+  # the schedule block below.
+  # schedule:
+  #   - cron: "0 */8 * * *"   # every 8 hours (UTC)
   workflow_dispatch:
 
 permissions:
