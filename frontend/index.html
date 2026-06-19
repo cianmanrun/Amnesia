@@ -521,26 +521,6 @@ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓
   </div>
   <script src="./js/musicplayer.js?v=2"></script>
 <div class="music-player-box">
-    <div class="songtitle">Fattoo &middot; live</div>
-    <div id="live-body" style="font-family:'DotGothic16'; font-size:11px; line-height:1.7; padding:6px 6px; text-align:left;">loading&hellip;</div>
-</div>
-<script>
-(function(){
-  var box = document.getElementById('live-body');
-  fetch('./assets/data/status.json?_=' + Date.now()).then(function(r){ return r.json(); }).then(function(s){
-    function px(id){ var d=(s.prices||{})[id]||{}; return d.usd!=null ? '$'+Math.round(d.usd).toLocaleString() : '&mdash;'; }
-    var fng=(s.research||{}).fear_greed, sol=(s.wallet||{}).sol;
-    box.innerHTML =
-      '<div>BTC ' + px('bitcoin') + '</div>' +
-      '<div>ETH ' + px('ethereum') + '</div>' +
-      '<div>SOL ' + px('solana') + '</div>' +
-      '<div>Fear &amp; Greed: ' + (fng ? fng.value + ' &middot; ' + fng.label : '&mdash;') + '</div>' +
-      '<div>wallet: ' + (sol!=null ? sol.toFixed(3) + ' SOL' : '&mdash;') + '</div>' +
-      '<div style="color:#5f93b3; font-size:9px; margin-top:4px;">updated ' + (s.updated_et||'') + '</div>';
-  }).catch(function(){ box.innerHTML = '<div>offline</div>'; });
-})();
-</script>
-<div class="music-player-box">
     <div class="songtitle">Token CA</div>
     <p style="margin:8px 4px 12px;"><span style="display:inline-block; width:170px; box-sizing:border-box; text-align:center; background:#3a6b8a; color:#fff; padding:3px 4px; border-radius:4px; font-size:11px; white-space:nowrap;">TBA</span></p>
     <div class="songtitle">&#9678; Wallet (SOL)</div>

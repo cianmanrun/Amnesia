@@ -5,9 +5,8 @@ Fattoo's "brain": the autonomous loop that keeps the project alive. Each **tick*
 1. **Looks at the world** — live BTC/ETH/SOL prices (CoinGecko), the crypto
    Fear & Greed index, what's trending, and its own Solana wallet balance
    (read-only, public RPC).
-2. **Writes live status** — saves everything to `frontend/assets/data/status.json`,
-   which the site reads to show a live "Fattoo · live" panel (prices / sentiment /
-   wallet) — the website is genuinely live.
+2. **Records a snapshot** — saves everything to `backend/data/status.json`
+   (the agent's own world-snapshot/log; the frontend is left untouched).
 3. **Thinks** — writes a short feed update in Fattoo's voice, *aware of its recent
    posts* so it doesn't repeat itself. With `ANTHROPIC_API_KEY` it uses Claude;
    without one it uses built-in templates filled with the live data.
@@ -57,7 +56,7 @@ backend/
     ├── persona.py    # Fattoo's voice (LLM system prompt)
     ├── market.py     # prices, wallet balance, tx count (read-only)
     ├── research.py   # Fear & Greed + trending coins
-    ├── status.py     # builds frontend/assets/data/status.json
+    ├── status.py     # records backend/data/status.json (agent snapshot)
     ├── brain.py      # post generation (Claude or templates, memory-aware)
     ├── articles.py   # full blog-post generation
     ├── x_client.py   # optional X/Twitter posting

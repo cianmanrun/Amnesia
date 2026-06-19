@@ -4,7 +4,9 @@ import json
 from datetime import datetime, timezone
 from . import config, market, research, feed
 
-OUT_DIR = os.path.join(config.FRONTEND_DIR, "assets", "data")
+# backend-only: we do NOT write into the frontend. This is the agent's own
+# snapshot record (useful for logging / future use), kept under backend/data/.
+OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "data")
 OUT_FILE = os.path.join(OUT_DIR, "status.json")
 
 
@@ -28,5 +30,5 @@ def write(status=None):
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(OUT_FILE, "w", encoding="utf-8") as f:
         json.dump(status, f, indent=2, ensure_ascii=False)
-    print("[status] wrote", os.path.relpath(OUT_FILE, config.FRONTEND_DIR))
+    print("[status] wrote backend/data/status.json")
     return status
