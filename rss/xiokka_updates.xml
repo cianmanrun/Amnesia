@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+<channel>
+
+<title>Xiokka's Website Updates</title>
+    <description>Xiokka's Website Updates</description>
+    <link>https://xiokka.neocities.org/</link>
+    <lastBuildDate>Wed, 29 Jan 2025 02:00:00 +0000</lastBuildDate>
+    <ttl>60</ttl>
+      <item>
+        <title>New project online</title>
+        <description><![CDATA[
+        <p>Ever noticed how difficult it sometimes is to download a thumbnail from YouTube? Fear not, I have you covered.</p>
+        <img src="https://xiokka.neocities.org/thumbnaildownloader/gytthmb1.png">
+        <p>I made this little JavaScript tool which makes it easier to get thumbnails from YouTube straight on your browser. It also features a video history (completely local, no data is collected).</p>
+        <img src="https://xiokka.neocities.org/thumbnaildownloader/gytthmb2.png">
+        <a href="https://xiokka.neocities.org/thumbnaildownloader/" target="_blank">If I were you, I'd bookmark this page.</a>
+        ]]></description>
+        <pubDate>Fri, 28 Nov 2025 13:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org/thumbnaildownloader/</link>
+      </item>
+
+
+      <item>
+        <title>Major webweaver update</title>
+        <description><![CDATA[<p>I've been working on my static web directory generator.</p>
+        <img src="https://xiokka.neocities.org/projects/webweaver/webweaver_1.png">
+        <p>It now features a widget, which randomly shows a different website from the directory every 10 seconds. You can insert this widget on your website using an iframe, if you wish to do so, as seen on the homepage of my website.</p>
+        <img src="https://xiokka.neocities.org/projects/webweaver/webweaver_widget.png">
+        ]]></description>
+        <pubDate>Sat, 12 Jul 2025 06:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org/webweaver/</link>
+      </item>
+
+      <item>
+        <title>New project online: bitsneak</title>
+        <description>Hide and extract binary data in randomly generated bitmap images using a key. Uses the rustic_bitmap image library.</description>
+        <pubDate>Fri, 18 Apr 2025 05:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org/projects/bitsneak/</link>
+      </item>
+
+      <item>
+        <title>New project online: bindot</title>
+        <description>Insert binary data into bitmap images and extract binary data from bitmap images. Uses the rustic_bitmap image library.</description>
+        <pubDate>Wed, 16 Apr 2025 18:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org/projects/bindot/</link>
+      </item>
+  
+  
+      <item>
+        <title>New project online: bimp</title>
+        <description>Encode binary data into bitmap images and decode bitmap images back into binary data.</description>
+        <pubDate>Sat, 12 Apr 2025 00:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org</link>
+      </item>
+  
+      <item>
+        <title>Layout overhaul + new graphics</title>
+        <description>Updated some layout elements and incorporated new graphics.</description>
+        <pubDate>Fri, 28 Feb 2025 00:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org</link>
+      </item>
+  
+      <item>
+        <title>The website now has a guestbook!</title>
+        <description>The website now has a guestbook, powered by atabook.</description>
+        <pubDate>Sat, 01 Feb 2025 15:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org/guestbook</link>
+      </item>
+  
+  
+      <item>
+        <title>New project online: bmpuzzle</title>
+        <description>Embed files within the padding of bitmap images.</description>
+        <pubDate>Wed, 29 Jan 2025 02:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org/projects/bmpuzzle/</link>
+      </item>
+  
+      <item>
+        <title>Blog section revamped.</title>
+        <description>I am planning to post articles/blog entries more frequently so I gave it a well-deserved renovation.</description>
+        <pubDate>Mon, 30 Dec 2024 00:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org/articles/</link>
+      </item>
+  
+      <item>
+        <title>New project online: rssscribe</title>
+        <description>I am dumb. I started this project because, for some reason, I was 100% sure YouTube removed the RSS functionality. However, when I was almost done with this project, I noticed that this was not the case, and the RSS feeds were still there. Oh well. This PoS (Piece of Software) uses yt-dlp to generate an RSS feed from a YouTube channel or other yt-dlp-compatible sites.</description>
+        <pubDate>Sun, 15 Dec 2024 20:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org/projects/rssscribe/</link>
+      </item>
+  
+      <item>
+        <title>New rsssynth update</title>
+        <description>Polished the project a bit and added some new features.</description>
+        <pubDate>Mon, 02 Dec 2024 05:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org/projects/rsssynth/</link>
+      </item>
+  
+      <item>
+        <title>New project online: newsread</title>
+        <description>A few days ago I started working on a new project. It's a simple RSS reader. It's not much, but I wanted to try out this UI thing I found.</description>
+        <pubDate>Sat, 23 Nov 2024 06:00:00 +0000</pubDate>
+        <link>https://xiokka.neocities.org/projects/newsread/</link>
+      </item>
+  
+      <item>
+        <title>New section on my website</title>
+        <description><![CDATA[
+        <p>To test my new web directory generator, I've added a new section to my website where I'll link to some cool sites I found. If you want your site featured please send me an email :D</p> <p>My personal instance of webweaver can be found <a href="https://xiokka.neocities.org/webweaver/#1">here</a>.</p>
+        ]]></description>
+        <pubDate>Thu, 07 Nov 2024 21:00:00 +0000</pubDate>
+    </item>
+  
+    <item>
+        <title>New project online: webweaver</title>
+        <description>
+          Just published the first version of my new project on my website. It's a bookmark website generator.
+        </description>
+        <pubDate>Mon, 28 Oct 2024 20:00:00 +0000</pubDate>
+    </item>
+  
+    <item>
+        <title>Redundant? Not anymore!</title>
+        <description><![CDATA[
+          <p>In response to my previous post: fixed.</p>
+        ]]></description>
+        <pubDate>Thu, 24 Oct 2024 23:30:00 +0000</pubDate>
+    </item>
+  
+  
+    <item>
+        <title>Redundant?</title>
+        <description><![CDATA[
+          <p>Now that I have my microblog generator up and running, the "Latest News" section on my homepage is kind of redundant. I should probably fix that soon.</p>
+        ]]></description>
+        <pubDate>Thu, 24 Oct 2024 23:00:00 +0000</pubDate>
+    </item>
+    
+    
+    <item>
+        <title>Uploaded to Neocities!</title>
+        <description><![CDATA[
+          <p>Website is online :D</p>
+        ]]></description>
+        <pubDate>Fri, 26 Jul 2024 15:00:00 +0000</pubDate>
+    </item>
+
+    </channel>
+</rss>

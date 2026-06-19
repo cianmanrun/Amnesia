@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bindot - insert binary data into bitmap images and extract binary data from bitmap images.</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<script src="/theme.js"></script>
+    <div class="container">
+        <div class="content-wrapper">
+	    <a href="../"><img src="/gif/back.gif"> Go Back!</a>
+            <div class="content">
+                <h1>bindot <img src="/gif/crab2.gif"></h1>
+                <a href="https://github.com/xiokka/bindot">[Source Code]</a>
+		            <hr>
+                <p>Insert binary data into bitmap images and extract binary data from bitmap images. Uses the <a href="https://xiokka.neocities.org/projects/rustic_bitmap/">rustic_bitmap</a> image library.</p>
+<center><img src="draw2.png" style="max-width: 100%"><p>Inserting data into an image.</p></center>
+<div class="code-container"><pre><code>bindot [-i|-e] [image] [data]
+
+// So, for example, if you want to insert video.webm into image.bmp, you'd use
+
+bindot -i image.bmp video.webm // This will write the final result to bindot_output.bmp
+
+// If, in contrast, you want to extract hidden_data.webm from bindot_output.bmp, you'd use
+bindot -e bindot_output.bmp hidden_data.webm // This will extract data from bindot_output.bmp and write it to hidden_data.webm
+</code></pre></div>
+
+<h2>Explanation</h2>
+ <p>The binary data is transformed into a bitmap image and embedded into another image, with each pixel spaced at regular intervals. The first four bytes of the pixel data indicate how many pixels contain hidden information. Using this value along with the image’s width and height, the step length can be determined, allowing the hidden data to be reconstructed and extracted.</p>
+<center><img src="draw.png" style="max-width: 100%"><p>The black rectangle represents an image with hidden data. The blue spot represents the first four bytes of pixel data, which is an unsigned 32-bit integer containing the number of pixels with hidden data. The red dots represent hidden data.<br> step_length = (width * height - 2) / number_of_pixels</p></center>
+<center><img src="cat1.png" style="max-width: 100%; outline: 1px solid black;"><p>An image with a hidden message.</p></center>
+<center><img src="2.png" style="max-width: 100%; outline: 1px solid black;"><p>The same hidden message as in the previous image, but inserted on a white canvas to see the inserted pixels more clearly.</p></center>
+<center><img src="see.png" style="max-width: 100%; outline: 1px solid black;"><p>The same white canvas with a hidden message, but some elements have been highlighted.</p></center>
+
+
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

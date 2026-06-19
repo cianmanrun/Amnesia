@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bmpuzzle - Embed files within the padding of bitmap images.</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<script src="/theme.js"></script>
+
+    <div class="container">
+        <div class="content-wrapper">
+	    <a href="../"><img src="/gif/back.gif"> Go Back!</a>
+            <div class="content">
+                <h1>bmpuzzle <img src="/gif/crab2.gif"></h1>
+                <a href="https://github.com/xiokka/bmpuzzle">[Source Code]</a>
+		        <hr>
+		        <p>Embed files within the padding of bitmap images.</p>
+		        <div class="content">
+		        <h2>Contents</h2>
+		        <a href="#preface">Preface</a><br>
+		        <a href="#usage">Usage</a>
+		        </div>
+		        
+	    	    <h2 id="preface">Preface</h2>
+	    	    <p>A bitmap image (.bmp) is a type of digital image file that represents an image as a grid of individual pixels, each with a defined color. It stores data in a simple, uncompressed format, which can lead to large file sizes. Bitmap images are widely supported across various software and operating systems, but they lack the compression and advanced features of other formats like JPEG or PNG.</p>
+	    	    <p>For instance, the data representing a line made up of two red pixels in a 24-bit bitmap image would appear like this:</p>
+	    	    <p>[<span style="color: blue">00 </span><span style="color: green">00</span> <span style="color: red">FF</span>] [<span style="color: blue">00 </span><span style="color: green">00</span> <span style="color: red">FF</span>] 00 00</p>
+	    	    <p>The data for each pixel has been enclosed in brackets for better clarity.</p>
+	    	    <p>RGB values are stored in reverse order, i.e., BGR. In a 24-bit bitmap, each color is represented by a 3-byte triplet, with each byte corresponding to the red, green, and blue components, with values ranging from hexadecimal 00 (decimal 0) to hexadecimal FF (decimal 255). In this example, the blue and green values are set to 0, while the red value is set to FF (decimal 255, the maximum value an 8-bit integer can represent).</p>
+	    	    <p>However, you may have noticed something: in the example I provided, there are two "extra" or "unused" bytes at the end of the line. Each scan line is padded to the nearest 4-byte boundary. If the line length isn't divisible by four, there will be some padding added at the end of every scan line.</p>
+	    	    <p>In this example, the line length is 6 bytes, and the nearest 4-byte boundary is 8. Therefore, we have 2 bytes of padding at the end of each scan line.</p>
+	    	    <p>[<span style="color: blue">00 </span><span style="color: green">00</span> <span style="color: red">FF</span>] [<span style="color: blue">00 </span><span style="color: green">00</span> <span style="color: red">FF</span>]→(00 00)← padding</p>
+
+	    	    <p>This padding is typically filled with zeroes, but it doesn't have to be. We can embed hidden data within the bitmap without altering the actual image data by placing it inside the padding (that is, as long as our bitmap file has padding: remember, if the line length is divisible by 4 then there would be no padding).</p>
+	    	    
+	    	    <h2 id="usage">Usage</h2>
+	    	    <p>With bmpuzzle, inserting and extracting files into bitmap padding is simple.</p>
+	    	    <p>Below are the hexadecimal values for a bitmap image. For simplicity, the image consists of a single white line, where the FF values correspond to the pixel color data (white being #FFFFFF), and the 00 values represent padding.</p>
+	    	    <center><img src="before_new.png" max-width="100%"></center>
+	    	    
+	    	    <h3>Inserting</h3>
+	    	    <p>By using the following command, we can insert any* file (in this case, an image named "hidden.jpeg") into the padding:</p>
+<div class="code-container"><pre><code>bmpuzzle -i original_image.bmp hidden.jpeg</code></pre></div>
+<p>*as long as it fits.</p>
+
+            <p>Now, if we open the bitmap in a hex editor, we will observe that the padding has been replaced.</p>
+            <center><img src="after_new.png" max-width="100%"></center>
+
+            <h3>Extracting</h3>
+            <p>To extract hidden data from an image, we can use the following command:</p>
+<div class="code-container"><pre><code>bmpuzzle -e image_with_hidden_data.bmp extracted_data.jpeg</code></pre></div>
+            <p>This will extract the hidden data from image_with_hidden_data.bmp and save it as extracted_data.jpeg.</p>
+
+	    	    <h3>Notes</h3>
+	    	    <p>To get the most padding, you should:</p>
+	    	    <ul>
+	    	      <li>Make sure each line has 3 bytes of padding, which is the maximum amount of padding a line could have.[*]</li>
+	    	      <li>Reduce the image width. Since padding is added at the end of each horizontal scan line, making the width smaller will result in a "better" padding/image data ratio (by "better" I mean we'll have more useless padding instead of image data). We need less width, more height.</li>
+	    	    </ul>
+	    	    
+	    	    <p>[*]Take the image width and multiply it by the number of bytes per pixel (for a 24-bit bitmap, that’s 3 bytes). Then divide the result by 4. If the result ends in .25, you'll have 3 bytes of padding for every scan line.</p>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

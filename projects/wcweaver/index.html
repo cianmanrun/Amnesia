@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wcweaver - Static webcomic reader generator</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<script src="/theme.js"></script>
+
+    <div class="container">
+        <div class="content-wrapper">
+	    <a href="../"><img src="/gif/back.gif"> Go Back!</a>
+            <div class="content">
+                <h1>wcweaver</h1>
+                <a href="https://github.com/xiokka/wcweaver">[Source Code]</a> <a href="https://github.com/xiokka/wcweaver/releases">[Download]</a>
+		            <hr>
+                <p>Static webcomic reader generator.</p>
+                <center><img src="wcweaver_js.jpg" style="max-width: 100%;"></center>
+                <p>wcweaver (<i>"wee-zee-weaver"</i>) is not an all-in-one solution. It's merely a simple tool to generate a comic reader for your site.</p>
+                <p>The workflow goes like this:</p>
+                <p>Make your comic site however you please. Code it by hand, use a template, use a generator, whatever.</p>
+                
+<pre>
+my_comic_website/
+├── index.html
+└── style.css
+</pre>
+                
+                <p>Paste all the comic pages inside a directory.</p>
+<pre>
+my_comic_website/
+├── index.html
+├── style.css
+└── chapter_1/
+    ├── img0.jpeg
+    ├── img1.jpeg
+    ├── {...}
+    └── img84.jpeg
+
+</pre>
+                <p>Open wcweaver, choose that directory and generate a reader.</p>
+<pre>
+my_comic_website/
+├── index.html
+├── style.css
+└── chapter_1/
+    ├── img0.jpeg
+    ├── 0.html
+    ├── img1.jpeg
+    ├── 1.html
+    ├── {...}
+    ├── img83.jpeg
+    └── 83.html
+</pre>
+<p>Alternatively, you can enable JavaScript for a tidier solution:</p>
+<pre>
+my_comic_website/
+├── index.html
+├── style.css
+└── chapter_1/
+    ├── reader.html (contains script)
+    ├── img0.jpeg
+    ├── img1.jpeg
+    ├── {...}
+    └── img83.jpeg
+</pre>
+
+                <p>You can also load a custom HTML template, in case you want to change something.</p>
+                <center><img src="wcweaver_5.png" style="max-width: 100%;"></center>
+                <p>Image files will be sorted by their file name, so name your images accordingly. We use <a href="https://en.wikipedia.org/wiki/Natural_sort_order">natural sort order</a>, so no need to worry about zero-padding your page number.</p>
+                
+                <p>Click the right side to move to the next page. Click the left side to move to the previous page.</p>
+                <center><img src="wcweaver_6.jpeg" style="max-width: 100%;"></center>
+
+                
+                <h2>Placeholders</h2>
+                <p>You can make your own HTML template. Some of the available placeholders are:</p>
+                <p>$CURRENT_PAGE
+                <br>$TOTAL_PAGES
+                <br>$TITLE -> directory name
+                <br>$IMAGE
+                <br>$NEXT
+                <br>$PREVIOUS
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

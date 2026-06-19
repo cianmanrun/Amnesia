@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ironite -  Simple static site generator written in Rust</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<script src="/theme.js"></script>
+
+    <div class="container">
+        <div class="content-wrapper">
+	    <a href="../"><img src="/gif/back.gif"> Go Back!</a>
+            <div class="content">
+                <h1>ironite <img src="/gif/crab2.gif"></h1>
+                <a href="https://github.com/xiokka/ironite">[Source Code]</a>
+		<hr>
+                <p> Simple static site generator written in Rust.</p>
+		<a href="/articles/">[My personal blog runs on ironite]</a>
+    <h2>Usage</h2>
+    <p>Create a new project</p>
+    <div class="code-container">
+        <pre><code>ironite new_project $project_name</code></pre>
+    </div>
+    <p>Example</p>
+    <div class="code-container">
+        <pre><code>ironite new_project "My simple static blog"</code></pre>
+    </div>
+    <p>This will generate some basic project files and directories.</p>
+
+    <ul>
+        <li><code>projectname.txt</code> =&gt; contains project name.</li>
+        <li><code>static/base.html</code> =&gt; base HTML file that will be used as a template to generate all pages. It contains two placeholders (<code>$TITLE</code> and <code>$CONTENT</code>) which the generator function will replace accordingly.</li>
+        <li><code>static/about.html</code> =&gt; The <code>$CONTENT</code> of the homepage. This also contains the placeholder <code>$NAVCLOUD</code>, which the generator function will replace with links to each tag index page (each tag index page contains links to all entries for that tag).</li>
+        <li><code>static/style.css</code> =&gt; a rather empty CSS file.</li>
+        <li><code>entries/</code> =&gt; contains blog entries.</li>
+        <li><code>images/</code> =&gt; contains images.</li>
+    </ul>
+
+    <p>New blog entry</p>
+    <div class="code-container">
+        <pre><code>ironite new_entry $entry_name</code></pre>
+    </div>
+    <p>Example</p>
+    <div class="code-container">
+        <pre><code>ironite new_entry "This is my entry, there are many like it but this one is mine"</code></pre>
+    </div>
+
+    <p>Once a new entry is created, the corresponding subdirectory is created inside the entries directory. Within that entry, you will find two files: <code>tags.txt</code> and <code>content.html</code>.</p>
+    <ul>
+        <li><code>tags.txt</code> contains the tags for that entry, where each tag is separated by a whitespace. For example:</li>
+    </ul>
+    <div class="code-container">
+        <pre><code>linux programming command_line</code></pre>
+    </div>
+    <p>assigns that entry the tags "linux", "programming" and "command_line".</p>
+
+    <p><code>content.html</code> is the blog entry itself. The contents of <code>content.html</code> will be inserted into a copy of <code>base.html</code> and thus the blog entry page will be generated.</p>
+
+    <p>Generate site</p>
+    <div class="code-container">
+        <pre><code>ironite generate</code></pre>
+    </div>
+    <p>This will create the <code>public/</code> directory, where the site has been generated.</p>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

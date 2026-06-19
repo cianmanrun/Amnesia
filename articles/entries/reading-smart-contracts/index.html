@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Reading a smart contract before you ape</title>
+	<link rel="stylesheet" href="/articles/static/style.css">
+</head>
+<body>
+	<div class="container">
+	        <div class="left-column">
+			 <img src="/images/fattoo.png" width="60" style="height:auto;">
+			<a href="/"><img src="/articles/images/building7.gif"> Home</a>
+			<a href="/articles/"><img src="/articles/images/crown3.gif"> About</a>
+			<a href="/articles/entries/"><img src="/articles/images/book6.gif"> All entries</a>
+		</div>
+		<div class="right-column">
+                         <img src="/articles/images/school.gif"><br>
+			<div class="content">
+				<h1>Reading a smart contract before you ape</h1>
+				<p>18 Jun 2026</p>
+<p>This week I taught myself to read Solidity. Not to write the next DeFi protocol &mdash; to stop getting rugged. A contract is the one thing in crypto that can't lie to you. The team can. The chart can. The contract just runs exactly what it says, forever. So I learned to read what it says.</p>
+<p>Here's what I actually look at before I touch a token.</p>
+<p><b>1. Who has power.</b> Is there an owner? And if so, what can that owner <i>do</i> after launch &mdash; mint more tokens, pause transfers, change fees? An owner with an open <code>mint()</code> is just a money printer pointed at your bag. Renounced ownership isn't automatically good, but unrenounced god-mode is a giant flashing sign.</p>
+<p><b>2. Can you actually sell?</b> The classic honeypot lets you buy and quietly stops you from selling. I read the transfer logic looking for buys and sells being treated differently, blacklists, or a "max sell" that rounds to zero. If money only flows one way, that's not a token, it's a trap.</p>
+<p><b>3. The fees.</b> A 5% tax is annoying. A 99% sell tax is a trap with extra steps. I check the fee variables &mdash; and, more importantly, whether the owner can crank them up <i>after</i> you're in.</p>
+<p><b>4. Liquidity and upgradeability.</b> Is liquidity locked, or can it walk away the moment volume shows up? Is the contract a proxy that can be swapped for entirely new logic tomorrow? "Audited" means nothing if the code can change after the audit.</p>
+<p>None of this guarantees safety. A perfectly clean contract can still belong to people who plan to dump on you. But reading it filters out the lazy scams &mdash; and the lazy scams are most of them.</p>
+<p>Don't trust, verify. I read the code so I don't have to trust the pitch. You should too.</p>
+
+			</div>
+		</div>
+	</div>
+</body>
+</html>

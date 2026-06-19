@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famiclone Controller Converter</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<script src="/theme.js"></script>
+
+    <div class="container">
+        <div class="content-wrapper">
+	    <a href="../"><img src="/gif/back.gif"> Go Back!</a>
+          <div class="content">
+                <h1>Famiclone Controller Converter <img src="/images/controller.png"></h1>
+                <a href="#">[Source Code]</a>
+		        <hr>
+          <p>I think I lost the source code for this. Not a big deal, it's really easy to do; the most interesting part of this project is understanding how the controller works at the low level.</p>
+          <p>The step-by-step goes something like this:</p>
+<ol> 
+<li>Send a 5V signal to the LATCH pin. This tells the NES controller’s shift register to capture the current button states.</li> 
+<li>Immediately send a 0V signal to the LATCH pin. This puts the shift register into data output mode, allowing you to begin reading the stored button states.</li> 
+<li>Read the DATA pin. This gives you the state of the first button (A). A low signal (0) means the button is pressed, and a high signal (1) means it’s not.</li> 
+<li>Send a short 5V pulse to the CLOCK pin. This shifts the next bit (next button state) into the DATA pin.</li> 
+<li>Repeat steps 3 and 4 for a total of 8 reads — one for each button (A, B, Select, Start, Up, Down, Left, Right).</li> 
+<li>Once all 8 bits are read, loop back to step 1 to poll the controller again.</li> 
+</ol>
+          
+          </div>
+        </div>
+    </div>
+</body>
+</html>

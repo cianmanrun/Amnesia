@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>bitsneak – Hide and extract binary data in randomly generated bitmap images using a key.</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<script src="/theme.js"></script>
+    <div class="container">
+        <div class="content-wrapper">
+	    <a href="../"><img src="/gif/back.gif"> Go Back!</a>
+            <div class="content">
+                <h1>bitsneak <img src="/gif/crab2.gif"></h1>
+                <a href="https://github.com/xiokka/bitsneak">[Source Code]</a>
+		            <hr>      
+		            <p>Hide and extract binary data in randomly generated bitmap images using a key. Uses the rustic_bitmap image library.</p>
+<center><img src="bitsneak.png"></center>
+<hr>
+
+<center><img src="hidden.png"><p>A randomly generated image with a hidden file, which can be extracted using its corresponding randomly generated key.</p></center>
+<p>Step-by-step data hiding process:</p>
+<ol>
+  <li>Read the binary data to be hidden.</li>
+  <li>Calculate the required dimensions (width and height) for a bitmap that can store this data.</li>
+  <li>Generate a random key consisting of unique points—one point for each byte of data. Each point contains two unsigned 32-bit integers representing coordinates in the bitmap.</li>
+  <li>Create a randomly generated bitmap image.</li>
+  <li>Embed the binary data into the bitmap using the key sequence. Instead of modifying entire pixels, each byte is stored in a single color channel (red, green, or blue) of the target pixel, cycling through the channels in order (the first byte is stored in the red component of the first key point, the second byte is stored in the green component of the second key point, the third byte is stored in the blue component of the third key point, and repeat).</li>
+  <li>Save the modified bitmap image to a file.</li>
+  <li>Save the randomly generated key to a file.</li>
+</ol>
+
+<p>To extract the hidden data, we need both the image and the key file.</p>            
+</div>
+
+        </div>
+    </div>
+</body>
+</html>

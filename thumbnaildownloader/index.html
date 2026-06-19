@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/DotGothic16.css">
+  <link rel="stylesheet" href="styles.css">
+  <title>Get YouTube thumbnail</title>
+</head>
+<body>
+  <script src="script.js"></script>
+  <div class="header-row" style="border:none;">
+    <div><a href="/">[Home]</a><a href="/bigURL/">[bigURL - URL Enlarger]</a></div><button id="theme-toggle">️</button>
+    </div>
+  <script src="theme_dl.js"></script>
+  <h1>Get YouTube thumbnail</h1>
+  <p>YouTube doesn't make it easy to download a video's thumbnail, so I built this tool to help.
+  <br>Don't forget to bookmark this page!</p>
+  <input type="text" id="urlInput" placeholder="Enter YouTube URL">
+  <p id="result"></p>
+  <div class="thumbnails-gallery" id="thumbnails-gallery">
+    <div class="maxresdefault">
+      <p>maxresdefault</p>
+      <img src="loading.gif" id="thumbnail-img" style="max-width:100%;">
+    </div>
+    <div class="hqdefault">
+      <p>hqdefault</p>
+      <img src="loading.gif" id="thumbnail-img-hqdefault" style="max-width:100%;">
+    </div>
+  </div>
+  <div class="header-row">
+    <h2>History</h2>
+    <div class="switch-container">
+      <a href="#" onclick="clearHistory()">[Clear History]</a>
+    </div>
+  </div>
+  <div id="history" class="history"></div>
+  <p>Disclaimer: All data you enter on this page is stored locally in your own browser using localStorage. No information is collected by the developer. Everything stays on your device.</p>
+  <ul>TODO:
+  <li>Add support for additional platforms. A few platforms have already been suggested. Sadly, after looking into them, I couldn't support them in a Neocities-friendly way.</li>
+  </ul>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fattoo's Guestbook</title>
+<link rel="stylesheet" href="/styles.css?v=blue5">
+<style>
+.container {
+    box-sizing: border-box;
+    max-width: 900px;
+    width: 100%;
+    background-color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 6px solid #b9d8e8;
+    border-radius: 10px;
+    height: 100%;
+}
+.content-wrapper, .content { box-sizing: border-box; }
+.content { max-width: 100%; }
+.gb { font-family: 'DotGothic16'; font-size: 16px; width: 100%; }
+.gb-form { border: 2px solid #5f93b3; border-radius: 8px; padding: 12px; margin-bottom: 16px; background:#f3f9fc; }
+.gb-form input, .gb-form textarea {
+    width: 100%; box-sizing: border-box; font-family: 'DotGothic16'; font-size: 15px;
+    border: 2px solid #5f93b3; border-radius: 6px; padding: 6px 8px; margin: 4px 0 10px 0; background:#fff;
+}
+.gb-form textarea { height: 70px; resize: vertical; }
+.gb-sign {
+    font-family: 'DotGothic16'; font-size: 16px; cursor: pointer;
+    background: #7db2d4; color: #fff; border: 2px solid #5f93b3;
+    border-radius: 8px; padding: 6px 18px; box-shadow: 3px 3px 0 #5f93b3;
+}
+.gb-sign:hover { background: #5f93b3; }
+.gb-sign:disabled { opacity: 0.5; cursor: default; box-shadow:none; }
+.gb-post { border: 2px solid #5f93b3; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background:#fff; }
+.gb-post .gb-meta { font-size: 12px; color: #5f93b3; margin: 0 0 4px 0; }
+.gb-post .gb-name { font-weight: bold; }
+.gb-post p.gb-msg { margin: 0; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
+.gb-note { font-size: 11px; color: #777; margin-top: 4px; }
+.gb-status { font-size: 12px; color: #5f93b3; margin: 6px 0; }
+</style>
+</head>
+<body>
+<script src="/theme.js"></script>
+<script src="/js/supabase.js"></script>
+    <div class="container">
+        <div class="navbar">
+        	<a href="index.html"><img src="/gif/back.gif"> Go Back!</a><br><br>
+        	<center>
+            <img src="/images/fattoo.png" width="90" style="height:auto; padding: 10px">
+            <p style="font-family:DotGothic16;">Fattoo's Guestbook</p>
+            <p style="font-family:DotGothic16; font-size:12px;">say hi &mdash; tell me what<br>you're building &hearts;</p>
+          </center>
+        </div>
+        <div class="content-wrapper" style="margin: 0; padding: 0;">
+            <div class="content" style="width: 100%; height:100%;">
+              <div class="gb">
+                <div class="gb-form">
+                  <label>Name</label>
+                  <input type="text" id="gb-name" maxlength="40" placeholder="anon">
+                  <label>Message</label>
+                  <textarea id="gb-msg" maxlength="500" placeholder="leave Fattoo a message..."></textarea>
+                  <button class="gb-sign" id="gb-submit">Sign &#9733;</button>
+                  <p class="gb-note">Public guestbook &mdash; everyone can see every message.</p>
+                </div>
+                <div class="gb-status" id="gb-status"></div>
+                <div id="gb-list"></div>
+              </div>
+            </div>
+  </div>
+    </div>
+
+<script>
+(function(){
+  // ===== Supabase config (fill these in) =====
+  var SUPABASE_URL = 'https://izkyhkyzpflbigdrimib.supabase.co';
+  var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml6a3loa3l6cGZsYmlnZHJpbWliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE3NzcwNDEsImV4cCI6MjA5NzM1MzA0MX0.kmW8ZBDgK1fLx3z4DZaRKtzSVv7cdPy_rsx9QHdX2SY';
+  // ============================================
+
+  var list = document.getElementById('gb-list');
+  var statusEl = document.getElementById('gb-status');
+  var nameI = document.getElementById('gb-name');
+  var msgI = document.getElementById('gb-msg');
+  var submitBtn = document.getElementById('gb-submit');
+
+  var configured = SUPABASE_URL.indexOf('http') === 0 && SUPABASE_ANON_KEY && SUPABASE_ANON_KEY !== 'YOUR_SUPABASE_ANON_KEY';
+  var sb = null;
+  if (configured && window.supabase) {
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
+
+  function fmt(ts){
+    try {
+      var d = new Date(ts);
+      var m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return d.getDate() + ' ' + m[d.getMonth()] + ' ' + d.getFullYear();
+    } catch(e){ return ''; }
+  }
+
+  function renderPosts(rows){
+    list.innerHTML = '';
+    rows.forEach(function(p){
+      var box = document.createElement('div'); box.className = 'gb-post';
+      var meta = document.createElement('p'); meta.className = 'gb-meta';
+      var nm = document.createElement('span'); nm.className = 'gb-name'; nm.textContent = p.name || 'anon';
+      meta.appendChild(nm);
+      meta.appendChild(document.createTextNode('  ·  ' + fmt(p.created_at)));
+      var msg = document.createElement('p'); msg.className = 'gb-msg'; msg.textContent = p.message || '';
+      box.appendChild(meta); box.appendChild(msg);
+      list.appendChild(box);
+    });
+  }
+
+  async function load(){
+    if (!sb) {
+      statusEl.textContent = 'Guestbook backend not connected yet.';
+      renderPosts([{ name:'Fattoo', message:"Welcome to my guestbook. (The shared backend isn't wired up yet — once it is, every message here is public for everyone to see.)", created_at: '2026-06-10' }]);
+      return;
+    }
+    statusEl.textContent = 'Loading messages...';
+    var res = await sb.from('guestbook').select('*').order('created_at', { ascending: false }).limit(200);
+    if (res.error) { statusEl.textContent = 'Could not load messages: ' + res.error.message; return; }
+    statusEl.textContent = (res.data.length) + ' message(s)';
+    renderPosts(res.data);
+  }
+
+  async function sign(){
+    var name = (nameI.value || '').trim() || 'anon';
+    var message = (msgI.value || '').trim();
+    if (!message) { msgI.focus(); return; }
+    if (!sb) { statusEl.textContent = 'Backend not connected yet.'; return; }
+    submitBtn.disabled = true; statusEl.textContent = 'Signing...';
+    var res = await sb.from('guestbook').insert({ name: name, message: message });
+    submitBtn.disabled = false;
+    if (res.error) { statusEl.textContent = 'Could not sign: ' + res.error.message; return; }
+    nameI.value = ''; msgI.value = '';
+    load();
+  }
+
+  submitBtn.addEventListener('click', sign);
+  load();
+})();
+</script>
+</body>
+</html>
