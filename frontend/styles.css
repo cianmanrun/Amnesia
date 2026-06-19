@@ -23,7 +23,7 @@ body {
     align-items: center;
     line-height: 1.6;
     background-color: #7db2d4;
-    background-image: url('/background/star-bg-blue.webp');
+    background-image: url('./background/star-bg-blue.webp');
     background-repeat: repeat;
     background-attachment: fixed;
     height: 100vh;
@@ -263,7 +263,7 @@ a:hover {
 }
 
 .button-background {
-  background-image: url("/background/water_day.png");
+  background-image: url("./background/water_day.png");
   background-repeat: repeat-x;
   background-size: auto 100%;
   animation: scrollBg 120s linear infinite;
@@ -280,7 +280,7 @@ a:hover {
   background-color: #00197d;  
 }
 .bar-beach {
-  background-image:url('/dividers/bar3.png')
+  background-image:url('./dividers/bar3.png')
 }
 
 .pixel-container {
@@ -323,12 +323,12 @@ a:hover .project-card-div {
 }
 
 .button-pattern {
-    background-image: url('/background/bg57.gif');
+    background-image: url('./background/bg57.gif');
     border: 1px solid #5f93b3;
 }
 
 .button-pattern-2 {
-    background-image: url('/background/bg51.gif');
+    background-image: url('./background/bg51.gif');
     border: 1px solid #5f93b3;
 }
 
@@ -379,7 +379,7 @@ a:hover .project-card-div {
 }
 
 .bottom-pattern {
-background-image:  url('/background/shape_3_3.png');
+background-image:  url('./background/shape_3_3.png');
 box-sizing: border-box;
 }
 
@@ -393,7 +393,7 @@ padding: 8px;
 /* ======= DARK THEME ======= */
 
 body.dark .bottom-pattern {
-background-image:  url('/background/shape_2_3.png');
+background-image:  url('./background/shape_2_3.png');
 }
 
 
@@ -401,7 +401,7 @@ body.dark {
     background-color: #121217;
     color: white;
     background-color: #355a73;
-    background-image: url('/background/star-bg-blue.webp');
+    background-image: url('./background/star-bg-blue.webp');
     background-repeat: repeat;
     background-attachment: fixed;
 }
@@ -450,7 +450,7 @@ body.dark .category-description {
 }
 
 body.dark .button-pattern {
-	background-image: url('/background/shape_2_4.png');
+	background-image: url('./background/shape_2_4.png');
 	border-color: white;
 	background-position: center; 
 }
@@ -499,7 +499,7 @@ body.dark .invertable-border {
 }
 
 body.dark .button-background {
-  background-image: url("/background/water_night.png");  
+  background-image: url("./background/water_night.png");  
 }
 
 body.dark .button-background-color {
@@ -516,7 +516,7 @@ background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
 }
 
 body.dark .bar-beach {
-  background-image:url('/dividers/bar_night.png')
+  background-image:url('./dividers/bar_night.png')
 }
 /* ===== blob-blue scrollbars ===== */
 * { scrollbar-color: #7db2d4 #dcecf7e0; scrollbar-width: auto; }

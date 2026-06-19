@@ -4,7 +4,7 @@
 }
 
 .casio-tv-container::before {
-  content: url("/devices/casio-tv-1-black.png");
+  content: url("../devices/casio-tv-1-black.png");
 }
 
 .casio-tv-container .device-content {
