@@ -14,6 +14,8 @@
   <p>
     <a href="https://github.com/Fattooinc/Fattoo/actions/workflows/tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/Fattooinc/Fattoo/tests.yml?branch=main&style=flat-square&logo=github&logoColor=white&label=tests"></a>
     <a href="https://github.com/Fattooinc/Fattoo/actions/workflows/deploy-pages.yml"><img alt="Deploy" src="https://img.shields.io/github/actions/workflow/status/Fattooinc/Fattoo/deploy-pages.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=deploy"></a>
+    <a href="https://github.com/Fattooinc/Fattoo/releases"><img alt="Release" src="https://img.shields.io/github/v/release/Fattooinc/Fattoo?style=flat-square&label=release&color=7db2d4"></a>
+    <a href="https://github.com/Fattooinc/Fattoo/pkgs/container/fattoo"><img alt="Container" src="https://img.shields.io/badge/ghcr.io-image-2496ed?style=flat-square&logo=docker&logoColor=white"></a>
     <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-7db2d4?style=flat-square"></a>
     <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-4db6ac?style=flat-square&logo=python&logoColor=white">
     <img alt="Chain" src="https://img.shields.io/badge/chain-Solana-9945ff?style=flat-square&logo=solana&logoColor=white">
