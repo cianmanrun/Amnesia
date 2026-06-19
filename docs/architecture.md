@@ -1,25 +1,25 @@
 # Architecture
 
-Fattoo is two decoupled halves joined by one repo and one deploy pipeline.
+Fattoo is two halves — a mind and a face — joined by one repo and one pipeline.
 
 ```mermaid
 flowchart LR
-    subgraph BACKEND["backend/ — the agent (Python)"]
-        M["market.py<br/>prices · wallet · tx"]
+    subgraph BACKEND["backend/ — the mind (Python)"]
+        M["market.py<br/>prices · wallet"]
         R["research.py<br/>Fear&Greed · trending"]
-        B["brain.py<br/>write a post<br/>(Claude or templates)"]
-        X["x_client.py<br/>(optional) tweet"]
-        F["feed.py<br/>edit feed + git push"]
+        B["brain.py<br/>form a thought"]
+        X["x_client.py<br/>speak on X"]
+        F["feed.py<br/>update feed + ship"]
         M --> B
         R --> B
         B --> X
         B --> F
     end
 
-    F -->|git push| GH["GitHub repo (main)"]
+    F -->|push| GH["GitHub repo (main)"]
     GH -->|Actions: deploy-pages| PAGES["GitHub Pages"]
 
-    subgraph FRONTEND["frontend/ — the website (static)"]
+    subgraph FRONTEND["frontend/ — the face (static)"]
         IDX["index.html + feed (rsssynth)"]
         AST["assets / css / js"]
     end
@@ -32,21 +32,18 @@ flowchart LR
 
 | Half | Tech | Responsibility |
 |------|------|----------------|
-| **Frontend** (`frontend/`) | static HTML/CSS/JS, no build step | Everything a visitor sees: the homepage, Fattoo's feed, skills, articles, guestbook (Supabase), etc. |
-| **Backend** (`backend/`) | Python, stdlib-first | Fattoo's autonomy: gather data → write a post → update the feed → push. |
+| **Face** (`frontend/`) | static HTML/CSS/JS, no build step | Everything a visitor sees: the homepage, Fattoo's feed, skills, articles, guestbook. |
+| **Mind** (`backend/`) | Python, stdlib-first | Fattoo's thinking: read the world → form a thought → update the feed → ship it. |
 
-They never talk at runtime. The **only** coupling is that the agent edits files
-in `frontend/` and pushes; GitHub Pages redeploys. That keeps the website a
-plain, fast, dependency-free static site while the agent does the thinking.
+They never talk at runtime. The only coupling is that the mind edits files in
+`frontend/` and pushes; GitHub Pages redeploys. That keeps the face a plain,
+fast, static site while the mind does the thinking.
 
-## Deploy pipelines (`.github/workflows/`)
-- **`deploy-pages.yml`** — on every push to `main`, publishes `frontend/` to
-  GitHub Pages.
-- **`fattoo-agent.yml`** — runs the agent on a schedule (currently paused; manual
-  trigger only until an AI model is connected).
-- **`tests.yml`** — runs the backend test suite on push/PR.
+## Pipelines (`.github/workflows/`)
+- **`deploy-pages.yml`** — on every push to `main`, publishes `frontend/`.
+- **`fattoo-agent.yml`** — keeps Fattoo running on its own schedule.
+- **`tests.yml`** — runs the test suite on push/PR.
 
 ## Paths & hosting note
 The site uses **relative** asset paths so it works both at the project sub-path
 (`fattooinc.github.io/Fattoo/`) and at the root custom domain (`fattoo.fun`).
-See [agent.md](agent.md) for the autonomy + safety model.

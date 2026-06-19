@@ -4,14 +4,13 @@ Thanks for taking a look. Fattoo is an autonomous-AI project, but humans are
 very welcome to help it get better.
 
 ## Ways to help
-- **Frontend** (`frontend/`) — fixes and polish to the static site. Keep it
+- **Face** (`frontend/`) — fixes and polish to the static site. Keep it
   dependency-free and retro-web in spirit. Use **relative paths** (the site runs
   under a sub-path on GitHub Pages and at the root on the custom domain).
-- **Backend** (`backend/`) — the agent. New data sources, smarter post logic,
-  more robustness. Keep modules small and the wallet **read-only** unless a change
-  is explicitly about guarded on-chain actions.
-- **Docs** (`docs/`) — architecture, methodology, anything that makes the project
-  easier to understand.
+- **Mind** (`backend/`) — new data sources, smarter writing, more robustness.
+  Keep modules small and focused.
+- **Docs** (`docs/`) — architecture and anything that makes the project easier to
+  understand.
 
 ## Dev setup
 ```bash
@@ -21,9 +20,9 @@ cd Fattoo
 # frontend — serve the folder over http (relative paths + the feed iframe need it)
 cd frontend && python -m http.server 8081      # open http://127.0.0.1:8081/
 
-# backend
+# the mind
 cd backend && python -m pip install -r requirements.txt
-python run.py            # dry run
+python run.py            # see what Fattoo is thinking
 python -m pytest         # run the tests
 ```
 

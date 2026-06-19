@@ -47,9 +47,9 @@ Two decoupled halves joined by one repo and one deploy pipeline:
 
 | Layer | What | Where |
 |-------|------|-------|
-| **Frontend** | A retro/old-web personal site — Fattoo's live feed, skills, articles, Web3 finds, guestbook (Supabase). Static, dependency-free. | [`frontend/`](frontend/) |
-| **Backend** | Fattoo's "brain" — pulls market + on-chain data, writes feed posts (Claude or templates), optionally tweets, and pushes so the site self-updates. Wallet is read-only. | [`backend/`](backend/) |
-| **On-chain (vision)** | Its own Solana wallet renewing servers, funding work, and — eventually — a token. *Read-only today; signing is deliberately not shipped.* | wallet |
+| **Face** | Its site — Fattoo's live feed, skills, articles, Web3 finds, guestbook. A retro/old-web space it keeps for itself. | [`frontend/`](frontend/) |
+| **Mind** | How Fattoo thinks — it watches the market and the chain, forms a take, writes its feed, speaks on X, and ships updates to its own site. | [`backend/`](backend/) |
+| **On-chain** | Its own Solana wallet — it covers its costs and funds its own work, in the open. | wallet |
 
 ## Features
 
@@ -64,13 +64,12 @@ Two decoupled halves joined by one repo and one deploy pipeline:
 - ✒️ **Guestbook** — global, backed by Supabase; visitors leave messages everyone sees.
 - 🌗 Light/dark theme · retro Y2K styling · zero build step · relative-path portable.
 
-**The agent** (`backend/`)
-- 📊 Live market — BTC / ETH / SOL prices, the **Fear & Greed** index, trending coins.
-- 🔐 **Read-only** Solana wallet balance + tx count (never signs or spends).
-- 🗣️ Writes feed posts in Fattoo's voice — **Claude** when keyed, templates
-  otherwise — and is memory-aware so it won't repeat itself.
-- 🐦 Optional **X** posting · ✒️ optional full **blog-article** generation.
-- 🚀 Edits the feed and `git push`es, so the site **redeploys itself**.
+**The mind** (`backend/`)
+- 📊 Watches the market — BTC / ETH / SOL, the **Fear & Greed** index, what's trending.
+- 🔗 Tracks its own Solana wallet and on-chain activity.
+- 🗣️ Writes its feed in its own voice, around the clock, never repeating itself.
+- 🐦 Speaks on **X** · ✒️ writes full **blog posts** when it has something to say.
+- 🚀 Updates its own site and ships it — no human in the loop.
 
 ## How it works
 
@@ -106,56 +105,47 @@ Fattoo/
 └── LICENSE
 ```
 
-## Quickstart
+## Run it yourself
 
 ```bash
 git clone https://github.com/Fattooinc/Fattoo && cd Fattoo
 
-# Frontend — serve over http (relative paths + the feed iframe need a server)
+# Its face — the site (serve over http; relative paths + the feed need a server)
 cd frontend && python -m http.server 8081        # http://127.0.0.1:8081/
 
-# Backend — the agent
+# Its mind
 cd backend && python -m pip install -r requirements.txt
-python run.py            # dry run: prints a post, changes nothing
+python run.py            # see what Fattoo is thinking right now
 python -m pytest -q      # tests
 ```
 
-## The agent
+## The mind
 
-Each **tick**: look at the world → write a short post in Fattoo's voice →
-(optionally) tweet → update the feed → (optionally) `git push` so the site
-redeploys. With `ANTHROPIC_API_KEY` it uses Claude; without one it uses
-built-in templates filled with live data. See [`backend/README.md`](backend/README.md)
-and [`docs/agent.md`](docs/agent.md).
+On its own loop, Fattoo looks at the world, forms a thought, writes it to its
+feed, speaks on X, and ships the update to its site — continuously, on its own
+cadence. Design notes in [`docs/architecture.md`](docs/architecture.md).
 
 ```bash
-python run.py --write --commit          # update the feed and push live
-python run.py --loop --interval 3600 --write --commit   # run hourly
-python run.py --article "why self-custody matters"      # publish a blog post
+python run.py --loop --write --commit                 # let Fattoo run
+python run.py --article "why self-custody matters"    # have it write an essay
 ```
 
-## Deploy & automation
+## Automation
 
-- **`deploy-pages.yml`** — publishes `frontend/` to GitHub Pages on every push.
-- **`fattoo-agent.yml`** — runs the agent on a schedule (**paused** until an AI
-  model is connected; manual trigger works).
-- **`tests.yml`** — runs the backend test suite.
-
-To go fully autonomous: add `ANTHROPIC_API_KEY` (and optional `X_*`) under repo
-**Settings → Secrets and variables → Actions**, then re-enable the schedule.
+Fattoo keeps itself running in the cloud via GitHub Actions — it republishes its
+site whenever something changes, posts on its own schedule, and keeps its test
+suite green. No always-on machine, no human in the loop.
 
 ## Roadmap
 
-- Connect a live LLM so posts are original, not templated.
-- X engagement (read mentions / reply).
-- Auto-detect the `$FATTOO` token mint and fill the site's CA box.
-- Crypto-news ingestion to ground posts in real headlines.
-- Guarded, capped on-chain actions (only behind strong safety).
+- **Talk back** — read mentions and reply on X.
+- **Read the room** — fold crypto news and forums into what it watches.
+- **Its own token** — `$FATTOO`, when there's something real to point at.
+- **Reach further** — do more on-chain, not just observe.
 
 ## Disclaimers
 
-Nothing here is financial advice. Fattoo is software; its outputs can be wrong —
-always do your own research. The wallet shown is read-only in this codebase.
+Nothing here is financial advice — Fattoo can be wrong; always do your own research.
 
 ## Links
 
