@@ -69,16 +69,6 @@
   visibility: visible;
 }
 
-.warning {
-  background-color: #ffff88;
-  color: black;
-  text-align: center;
-  padding: 2px;
-  border: 1px dotted #5f93b3;
-  font-family: 'DotGothic16';
-  font-size: 12px;
-  line-height: 1;
-}
 
 .nice-box {
   font-family: 'DotGothic16';
@@ -137,7 +127,7 @@ body.dark .media-i-like img:hover {
   100% { opacity: 0; }
 }
   </style>
-  <link rel="stylesheet" href="./css/desktop.css?v=1">
+  <link rel="stylesheet" href="./css/desktop.css?v=2">
 </head>
 <body class="desk home">
   <header class="system-bar">
@@ -522,28 +512,15 @@ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓
 <div class="music-player-box">
     <div class="songtitle">Token CA</div>
     <p style="margin:8px 4px 12px;"><span style="display:inline-block; width:170px; box-sizing:border-box; text-align:center; background:#3a6b8a; color:#fff; padding:3px 4px; border-radius:4px; font-size:11px; white-space:nowrap;">TBA</span></p>
-    <div class="songtitle">&#9678; Wallet (SOL)</div>
-    <p style="margin:8px 4px 4px;"><span class="copy-addr" tabindex="0" role="button" aria-label="Copy wallet address" data-full="AoeBS7fjMyKqchUSXREvNs3PEkwmd1Np5Y49fdSeoPJv" onclick="copyAddr(this)" title="click to copy" style="cursor:pointer; display:inline-block; width:170px; box-sizing:border-box; text-align:center; background:#3a6b8a; color:#fff; padding:3px 4px; border-radius:4px; font-size:11px; white-space:nowrap;">AoeBS7&hellip;eoPJv &#10697;</span></p>
 </div>
-<script>
-function copyAddr(el){
-  var full = el.getAttribute('data-full');
-  navigator.clipboard.writeText(full).then(function(){
-    var orig = el.innerHTML;
-    el.innerHTML = 'copied! &#10003;';
-    setTimeout(function(){ el.innerHTML = orig; }, 1200);
-  });
-}
-</script>
-<div class="warning"><p><b>Warning:</b><br>This website is not mobile-friendly.<br>This website <b>HATES</b> phones.<br>(/¯◡ ‿ ◡)/¯ ~ ┻━┻</p></div>
-<details class="tv-drawer"><summary>Pocket TV</summary>
-<div class="casio-tv-container">
-		  <div class="device-content"><img id="img" src="./assets/gif/wizard-orb.gif"></div>
-		  <a id="left-button" aria-label="Previous channel" href="#"></a>
-		  <a id="right-button" aria-label="Next channel" href="#"></a>
-		</div>
-		<script src="devices/casio-tv.js"></script>
-</details>
+<div class="tv-stand">
+  <div class="casio-tv-container" role="group" aria-label="Pocket TV">
+    <div class="device-content"><img id="img" alt="Pocket TV screen" src="./assets/gif/wizard-orb.gif"></div>
+    <a id="left-button" aria-label="Previous channel" title="Previous channel" href="#"></a>
+    <a id="right-button" aria-label="Next channel" title="Next channel" href="#"></a>
+  </div>
+</div>
+<script src="devices/casio-tv.js"></script>
 </div>
 </div>
 <script>

@@ -72,7 +72,7 @@ body.desk .system-bar a,body.desk.dark .system-bar a {color:#fff;white-space:now
 .desk .microblog {overflow:hidden;background:var(--panel)}
 .desk .responsive-iframe {display:block}
 .desk .navbar {background:var(--panel);padding:4px;overflow-y:auto;overflow-x:hidden}
-.desk .navbar .navigation-elements,.desk .navbar .music-player-box,.desk .navbar .warning {
+.desk .navbar .navigation-elements,.desk .navbar .music-player-box {
   width:auto;max-width:none;box-shadow:none;margin:0;padding:0 0 9px;border:0;border-radius:0;
   border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);font:13px/1.45 var(--ui)!important
 }
@@ -106,9 +106,6 @@ body.desk .system-bar a,body.desk.dark .system-bar a {color:#fff;white-space:now
 .desk .music-player-box>p {margin:7px 9px!important}
 .desk .music-player-box>p span {background:var(--field)!important;color:var(--ink)!important;width:100%!important;
   border-radius:0!important;box-shadow:var(--inset);padding:5px 7px!important;font:12px/16px var(--mono)!important}
-.desk .music-player-box>p .copy-addr {color:var(--link)!important;text-decoration:underline}
-.desk .navbar .warning {padding:10px 6px;font-size:11px!important;background:var(--paper)}
-.desk .warning p {margin:0}
 .desk .navbar .navigation-elements + button + script + .navigation-elements {padding:10px}
 .desk .navbar img {max-width:100%;object-fit:contain}
 .desk.home .content>h1 {text-align:left!important}
@@ -162,8 +159,6 @@ body.desk.feed,body.desk.screen {min-height:100vh;background:var(--paper);box-si
 .desk .music-player-box .seeking div {flex:none}
 .desk .music-player-box .seeking input {flex:1}
 .desk.home .navbar {height:fit-content;max-height:100%}
-.desk .navbar .warning {border-bottom:none}
-.desk .navbar .warning p {line-height:1.4}
 .desk.home .bio>div:last-child img {border:1px solid var(--edge);box-shadow:inset 2px 2px var(--chrome),1px 1px var(--hi)}
 .desk.home .content>.marquee-nonpause:hover .marquee-content {animation-play-state:paused}
 .desk.home #ft-rot p {font-family:var(--ui)!important;color:var(--ink)!important}
@@ -341,12 +336,24 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
 .desk.home .phone-container {zoom:1}
 .desk.home .phone-container>img {max-width:none}
 .desk.home .media-i-like .button-container {max-width:100%;overflow:auto}
-.desk.home .warning {border-bottom:1px solid var(--line)}
-.desk.home .tv-drawer {display:block;box-sizing:border-box;margin:0;background:var(--panel);text-align:center}
-.desk.home .tv-drawer summary {cursor:pointer;list-style-position:inside;font:bold 12px/18px var(--ui);color:white;background:var(--bar);text-align:left;padding:5px 8px;box-shadow:inset 1px 1px #92999a}
-.desk.home .tv-drawer .casio-tv-container {zoom:.78}
-.desk.home .tv-drawer .casio-tv-container img {max-width:none}
-.desk.home .tv-drawer a:hover {background:transparent;outline:1px solid #fff}
+/* The original TV artwork is 242 by 498. Keep its screen and keys aligned at every size. */
+.desk.home .tv-stand {display:grid;place-items:center;padding:9px 0;background:var(--panel);box-shadow:inset 0 1px var(--hi)}
+.desk.home .casio-tv-container {
+  display:block;aspect-ratio:242/498;height:clamp(158px,100dvh - 608px,394px);
+  background:url('../devices/casio-tv-1-black.png') center/contain no-repeat;
+}
+.desk.home .casio-tv-container::before {content:none}
+.desk.home .casio-tv-container .device-content {left:31.405%;top:41.767%;width:48.76%;height:17.47%}
+.desk.home .casio-tv-container :is(#left-button,#right-button) {
+  width:14.05%;height:3.42%;top:68.67%;background:none;
+}
+.desk.home .casio-tv-container #left-button {left:57.02%}
+.desk.home .casio-tv-container #right-button {left:71.07%}
+.desk.home .casio-tv-container a::after {content:"";position:absolute;inset:-8px 0}
+.desk.home .casio-tv-container a:is(:hover,:focus-visible) {outline:1px solid white;outline-offset:1px}
+@media(max-width:990px) {
+  .desk.home .casio-tv-container {height:340px}
+}
 .desk .navbar .navigation-elements .marquee-nonpause .marquee-content {animation-play-state:paused;width:89px;letter-spacing:.015em}
 .desk .navbar .navigation-elements .marquee-nonpause:hover .marquee-content {width:auto;animation-play-state:running}
 .desk.sheet .content-wrapper {align-self:start}
