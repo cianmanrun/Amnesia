@@ -1,23 +1,20 @@
 /* Fattoo desktop — classic system colours, original illustrated wallpaper. */
+/* A single palette across every window, including the embedded feed and phone. */
 :root {
-  --ink:#202324; --muted:#515657; --edge:#626768; --hi:#f9faf7;
-  --chrome:#bfc1c1; --panel:#dadbd9; --paper:#eeeeeb; --field:#fafaf7;
-  --bar:#454c50; --line:#a8adab; --link:#173b83; --select:#d6e1f1;
+  color-scheme:only dark;
+  --accent:#da724d; --link:var(--accent); --select:#492c20;
+  --ink:#f2efec; --muted:#bdb9b6; --edge:#101010; --hi:#62605e;
+  --chrome:#292827; --panel:#252423; --paper:#1d1c1b; --field:#141413;
+  --bar:#383634; --line:#504e4b;
   --ui:Tahoma,Verdana,"MS Sans Serif",Arial,sans-serif;
   --mono:"Courier New",monospace;
   --raised:inset 1px 1px var(--hi),inset -1px -1px var(--edge);
   --inset:inset 1px 1px var(--edge),1px 1px var(--hi);
-  --window:inset 2px 2px var(--hi),inset -2px -2px #898e8e,2px 2px #43494c;
+  --window:inset 2px 2px var(--hi),inset -2px -2px #121110,2px 2px #0c0c0c;
+  accent-color:var(--accent);
 }
-body.desk.dark {
-  --ink:#f2f3f0; --muted:#b8c0c4; --edge:#141a1c; --hi:#666f74;
-  --chrome:#293034; --panel:#373f44; --paper:#252b2e; --field:#1c2225;
-  --bar:#404b51; --line:#586267; --link:#a8d5ff; --select:#394f66;
-  --raised:inset 1px 1px var(--hi),inset -1px -1px var(--edge);
-  --inset:inset 1px 1px var(--edge),1px 1px var(--hi);
-  --window:inset 2px 2px var(--hi),inset -2px -2px #171d20,2px 2px #171d20;
-}
-html:has(body.desk) { margin:0; padding:0; background:none; height:auto }
+::selection {color:#111;background:var(--accent)}
+html:has(body.desk) { margin:0; padding:0; background:#000; height:auto }
 body.desk {
   margin:0; padding:0; width:100%; min-height:100vh; height:auto; display:block;
   color:var(--ink); background:#000000; isolation:isolate;
@@ -27,12 +24,12 @@ body.desk {
 body.desk:not(.screen):not(.feed)::before {
   content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
   background:url("../assets/background/star-bg-blue.webp") repeat;
-  filter:url("../assets/background/stars.svg#sky");
+  filter:url("#sky");
 }
-.desk *, .desk *::before,.desk *::after { scrollbar-color:#777d7f #d1d3d2 }
-.desk :is(a,a:visited),body.desk.dark a {color:var(--link);text-decoration:underline;text-underline-offset:2px}
-body.desk a:hover {background-color:var(--select)}
-.desk :focus-visible {outline:2px dotted currentColor;outline-offset:2px}
+html, .desk *, .desk *::before,.desk *::after { scrollbar-color:#726c68 var(--field) }
+body.desk :is(a,a:visited) {color:var(--link);text-decoration:underline;text-underline-offset:2px}
+body.desk a:hover {background-color:var(--select);color:#ffb495}
+.desk :focus-visible {outline:2px dotted var(--accent);outline-offset:2px}
 .desk h1,.desk h2,.desk h3 {font-family:var(--ui);font-weight:bold;color:inherit}
 .desk h1 {font-size:21px;letter-spacing:-.035em;line-height:1.25;margin:0 0 8px}
 .desk h2 {font-size:16px;line-height:1.35;margin:0 0 8px}
@@ -42,15 +39,15 @@ body.desk a:hover {background-color:var(--select)}
 .desk .system-bar {
   position:relative;z-index:10000;justify-content:space-between;gap:12px;box-sizing:border-box;
   min-height:42px;padding:5px 16px 5px 12px;color:#fff;
-  background:linear-gradient(#5f676b,#454c50);border-bottom:2px solid #24292c;
-  box-shadow:inset 1px 1px #aeb5b6,inset -1px -1px #303638;font:12px/1.4 var(--ui)
+  background:linear-gradient(#44413e,#302f2d);border-bottom:2px solid #121110;
+  box-shadow:inset 1px 1px #78746e,inset -1px -1px #171615;font:12px/1.4 var(--ui)
 }
 .desk .system-path,.desk .system-path a {gap:10px;font-weight:bold}
-.desk .system-path img {background:#eeefec;border:1px solid white;box-shadow:1px 1px #232728}
+.desk .system-path img {background:#272523;border:1px solid var(--hi);box-shadow:1px 1px #161513}
 .desk .system-bar nav {gap:9px}
-body.desk .system-bar a,body.desk.dark .system-bar a {color:#fff;white-space:nowrap;padding:3px 2px}
-.desk .system-bar span {color:#ced2d3}
-.desk .system-bar a:hover,.desk .system-bar a[aria-current] {background:#343c40;outline:1px solid #8d9598}
+body.desk .system-bar a {color:var(--ink);white-space:nowrap;padding:3px 2px}
+.desk .system-bar span {color:#aaa6a1}
+body.desk .system-bar a:hover,body.desk .system-bar a[aria-current] {background:#231e1b;color:var(--accent);outline:1px solid var(--accent)}
 .desk .jump {display:none}
 .desk .casio-tv-container {pointer-events:auto}
 .desk:is(.home,.skills,.sheet)>.container {
@@ -82,7 +79,7 @@ body.desk .system-bar a,body.desk.dark .system-bar a {color:#fff;white-space:now
 .desk.feed header,.desk .sec-head,.desk.finds h2,.desk .skill-grid h3,.desk.blog .content h1,
 .desk .nice-box .title,.desk .sheet-title {
   display:block;background:var(--bar);color:white;font:bold 12px/18px var(--ui);
-  padding:5px 8px;margin:0;border:0;border-bottom:1px solid #282e31;box-shadow:inset 1px 1px #899195;
+  padding:5px 8px;margin:0;border:0;border-bottom:1px solid var(--edge);box-shadow:inset 1px 1px var(--hi);
   box-sizing:border-box;text-align:left;letter-spacing:0;
 }
 .desk .navigation-elements .marquee-content {display:block;animation:none;line-height:18px;overflow:hidden}
@@ -92,23 +89,19 @@ body.desk .system-bar a,body.desk.dark .system-bar a {color:#fff;white-space:now
 .desk .navigation-elements ul li:last-child {border:none}
 .desk .navigation-elements ul li a {gap:9px;padding:6px 4px;text-align:left;font:13px/18px var(--ui)}
 .desk .navigation-elements ul li a img {width:22px;height:22px}
-.desk .navbar #theme-toggle,.desk .gb-sign,.desk.screen button,.desk .music-player-box .controls [role=button] {
+.desk .gb-sign,.desk.screen button,.desk .music-player-box .controls [role=button] {
   box-sizing:border-box;border:1px solid var(--edge);background:var(--panel);box-shadow:var(--raised);color:var(--ink);
   border-radius:0;font:12px/1.35 var(--ui);text-shadow:none;cursor:pointer;padding:5px 12px;transform:none;transition:none
 }
-.desk .navbar #theme-toggle {display:block;width:calc(100% - 16px);margin:8px!important}
-.desk #theme-toggle::before {content:"Dark theme"}
-.desk.dark #theme-toggle::before {content:"Light theme"}
-.desk .navbar #theme-toggle:hover,.desk .gb-sign:hover,.desk .music-player-box .controls [role=button]:hover {background:var(--select)}
-.desk .navbar #theme-toggle:active,.desk .gb-sign:active,.desk .music-player-box .controls [role=button]:active {box-shadow:var(--inset)}
+.desk .gb-sign:hover,.desk .music-player-box .controls [role=button]:hover {background:var(--select)}
+.desk .gb-sign:active,.desk .music-player-box .controls [role=button]:active {box-shadow:var(--inset)}
 .desk .music-player-box .controls {margin:0}
 .desk .music-player-box .controls td {padding:8px 0 0}
-.desk .music-player-box .controls [role=button] {display:inline-flex;justify-content:center;align-items:center;padding:4px 12px}
+.desk .music-player-box .controls [role=button] {color:var(--accent);display:inline-flex;justify-content:center;align-items:center;padding:4px 12px}
 .desk .music-player-box .seeking {font:11px/14px var(--mono);padding:6px 8px 0}
 .desk .music-player-box>p {margin:7px 9px!important}
-.desk .music-player-box>p span {background:var(--field)!important;color:var(--ink)!important;width:100%!important;
+.desk .music-player-box>p span {background:var(--field)!important;color:var(--accent)!important;width:100%!important;
   border-radius:0!important;box-shadow:var(--inset);padding:5px 7px!important;font:12px/16px var(--mono)!important}
-.desk .navbar .navigation-elements + button + script + .navigation-elements {padding:10px}
 .desk .navbar img {max-width:100%;object-fit:contain}
 .desk.home .content>h1 {text-align:left!important}
 .desk.home .bio {gap:16px;align-items:flex-start;margin-bottom:15px;flex-direction:row-reverse}
@@ -129,7 +122,7 @@ body.desk .system-bar a,body.desk.dark .system-bar a {color:#fff;white-space:now
 .desk.home .bio .icon-container {grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .desk.home .bio .icon-container a {background:var(--panel);box-shadow:var(--raised);border:1px solid var(--line);padding:5px 0 3px;font:11px/14px var(--ui)}
 .desk.home .bio .icon-container a:hover {background:var(--select)}
-.desk.home .content>.marquee-nonpause {background:var(--bar);box-shadow:inset 1px 1px #92999a;border:1px solid #282e31}
+.desk.home .content>.marquee-nonpause {background:var(--bar);box-shadow:inset 1px 1px var(--hi);border:1px solid var(--edge)}
 .desk.home .content>.marquee-nonpause .cool-text {font:bold 11px/24px var(--ui);color:white;letter-spacing:.045em;margin:0}
 .desk.home .content>.marquee {padding:4px 0;background:var(--panel);box-shadow:var(--inset);margin:4px 0}
 .desk.home .nice-box {font:13px/1.5 var(--ui);background:var(--paper)!important;color:var(--ink);
@@ -169,7 +162,7 @@ body.desk.feed,body.desk.screen {min-height:100vh;background:var(--paper);box-si
 .desk.home #media .nice-box-content img {max-width:100%}
 .desk.home .nice-box .title {white-space:normal;overflow-wrap:anywhere}
 .desk.home .nice-box .title+.nice-box-content {padding:9px}
-.desk.home .nice-box .title,.desk.home.dark .nice-box .title {color:#fff;background:var(--bar)}
+.desk.home .nice-box .title {color:#fff;background:var(--bar)}
 /* Reference sheets and control panels */
 body.desk.sheet>.container {width:min(1090px,94%);grid-template-columns:225px minmax(0,1fr);grid-template-rows:100%}
 body.desk.skills>.container {width:min(1230px,94%);grid-template-rows:100%}
@@ -209,8 +202,8 @@ body.desk.sheet details {padding:0;background:var(--panel)}
 .desk.blog :is(.left-column,.right-column) {width:100%}
 .desk.blog .left-column {background:var(--panel);padding:4px;position:sticky;top:10px}
 .desk.blog .left-column>img {display:block;margin:10px auto}
-.desk.blog .left-column a {background:var(--bar);border:1px solid var(--edge);box-shadow:inset 1px 1px #848b8d;padding:6px 8px;color:#fff!important;font:12px/1.4 var(--ui)}
-.desk.blog .left-column a:hover {background:#343b3d}
+.desk.blog .left-column a {background:var(--bar);border:1px solid var(--edge);box-shadow:inset 1px 1px var(--hi);padding:6px 8px;color:#fff!important;font:12px/1.4 var(--ui)}
+.desk.blog .left-column a:hover {background:var(--select)}
 .desk.blog .left-column a img {vertical-align:middle}
 .desk.blog .right-column>img {width:100%;height:clamp(150px,20vw,245px);object-fit:cover;object-position:center 45%;display:block;image-rendering:pixelated}
 .desk.blog .right-column>br {display:none}
@@ -343,7 +336,7 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
   background:var(--panel);box-shadow:inset 0 1px var(--hi);
 }
 .desk.home .record-scene {
-  position:relative;isolation:isolate;width:min(100%,clamp(156px,100dvh - 610px,260px));
+  position:relative;isolation:isolate;width:min(100%,clamp(156px,100dvh - 563px,260px));
   aspect-ratio:1 / .98;pointer-events:none;
 }
 .desk.home .record-plane {
@@ -447,3 +440,27 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
   body.desk.screen #call {margin-top:4px}
   body.desk.screen #msg {margin:4px 0}
 }
+
+/* Tint the existing site marks and small interface icons, not the gallery or banners. */
+.desk img[src$="/fattoo.png"] {filter:url("#mascot")}
+.desk .faq-icon::before,.desk .notepad-icon::before,
+.desk.sheet summary::before,.desk.sheet details>p::before {
+  display:inline-block;filter:url("#glyph")
+}
+.desk .navigation-elements a img[src$="/kao24.gif"],
+.desk .navigation-elements a img[src$="/emailme-2.gif"],
+.desk .navigation-elements a img[src$="/cloud.gif"],
+.desk .webphone-icon::before {filter:sepia(1) saturate(3.8) hue-rotate(324deg)}
+.desk .music-player-box .controls [role="button"]:hover {color:#ffb495}
+.desk .navbar .navigation-elements {margin-bottom:0}
+.desk .icon-container img[src$="arrow1.gif"] {filter:brightness(0) saturate(100%) invert(55%) sepia(47%) saturate(1219%) hue-rotate(328deg) brightness(91%) contrast(86%)}
+.desk .navigation-elements a img[src$="world.gif"],.desk .bio img[src$="world.gif"] {filter:sepia(1) saturate(2.7) hue-rotate(325deg) brightness(1.25)}
+.desk .gb-form input::placeholder,.desk .gb-form textarea::placeholder,.desk.screen input::placeholder {color:#aaa6a1}
+
+.desk.sheet details[open] summary {box-shadow:inset 3px 0 var(--accent)}
+.desk .tooltiptext {background:var(--field);color:var(--ink);border-color:var(--accent)}
+.desk .gb-form :is(input,textarea):focus,.desk.screen #num:focus {border-color:var(--accent)}
+.desk .gb-sign,body.desk.screen #call {color:var(--accent)}
+.desk .phone-text {background:var(--field)}
+.desk .button-background,.desk .bar-beach {filter:grayscale(1) sepia(.85) saturate(2) hue-rotate(323deg)}
+.desk.home .bio .icon-container a {background:var(--field)}

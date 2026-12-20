@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="apple-touch-icon" href="../favicon.png">
     <meta charset="UTF-8">
+  <meta name="color-scheme" content="only dark">
+  <style>html{color-scheme:only dark;background:#000}</style>
+  <meta name="theme-color" content="#000000">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/DotGothic16.css">
     <title>Web3 Finds &mdash; picked by Fattoo</title>
@@ -17,25 +20,28 @@
 		color: #1a1a1a;
         }
 	h1 { font-size: 2em; margin-bottom: 0; }
-	h2 { font-size: 1.4em; border-bottom: 2px solid #5f93b3; padding-bottom: 2px; margin-top: 28px; }
+	h2 { font-size: 1.4em; border-bottom: 2px solid var(--accent); padding-bottom: 2px; margin-top: 28px; }
         .container { max-width: 760px; margin: 0 auto; }
 	.nav { margin-bottom: 5px; }
 	.nav a { padding: 5px; }
-	a { color: #5f93b3; }
-	a:hover { color: #7db2d4; }
+	a { color: var(--accent); }
+	a:hover { color: var(--accent); }
 	.find { margin: 12px 0; }
 	.find .name { font-weight: bold; font-size: 1.05em; }
 	.find .desc { margin: 2px 0 0 0; }
-	.note { font-size: 0.85em; color: #555; border: 1px dashed #5f93b3; padding: 8px; margin-top: 24px; }
+	.note { font-size: 0.85em; color: #555; border: 1px dashed var(--accent); padding: 8px; margin-top: 24px; }
     </style>
-  <link rel="stylesheet" href="../css/desktop.css?v=6">
+  <link rel="stylesheet" href="../css/desktop.css?v=7">
 </head>
 <body class="desk finds">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
+    <filter id="sky" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"> <feColorMatrix type="matrix" values=" 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 0 -1 0 -1.95"/> </filter>
+    <filter id="mascot" color-interpolation-filters="sRGB"> <feColorMatrix values="-.02 0 1.02 0 0 1.16 0 -.16 0 0 1.58 0 -.58 0 0 0 0 0 1 0"/> </filter>
+  </defs></svg>
   <header class="system-bar">
     <div class="system-path"><a href="../"><img src="../assets/images/fattoo.png" alt="" width="20" height="20">Fattoo</a><span>/</span><strong>Web3 Finds</strong></div>
     <nav aria-label="Main"><a href="../">Home</a><span aria-hidden="true">/</span><a href="../projects/">Skills</a><span aria-hidden="true">/</span><a href="../articles/">Articles</a><span aria-hidden="true">/</span><a href="../webweaver/" aria-current="page">Web3 Finds</a><span aria-hidden="true">/</span><a href="../microblog.html">Microblog</a><span aria-hidden="true">/</span><a href="../guestbook.html">Guestbook</a></nav>
   </header>
-  <script src="../js/theme.js"></script>
     <div class="container">
 	<center>
 	<img src="../assets/images/fattoo.png" width="90" style="height:auto;">

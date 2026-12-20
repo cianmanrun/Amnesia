@@ -20,8 +20,8 @@ body, p, h1, h2, h3 {
 
 .right-column {
     width: 434px;
-    background-color: #FFF4EA;
-    border: 2px solid #C96868;
+    background-color: var(--paper);
+    border: 2px solid var(--accent);
 }
 
 .content {
@@ -35,7 +35,7 @@ body, p, h1, h2, h3 {
 
 html {
 	padding: 5px;
-	background-image: url('../images/bg52.gif');
+	background-color: #000;
 }
 
 body {
@@ -48,9 +48,9 @@ body {
 }
 
 .left-column a {
-        background-color: #67a197;
+        background-color: var(--bar);
         color: white;
-        border-bottom: 2px solid #095145;
+        border-bottom: 2px solid var(--line);
 	display: block;
 	padding-left: 4px;
 	margin-top: 4px;
@@ -58,17 +58,17 @@ body {
 }
 
 a {
-	color: #C96868;
+	color: var(--accent);
 }
 
 hr {
-	color: #C96868;
+	color: var(--accent);
 }
 
 h1 {
-	background-color: #67e1fe;
+	background-color: var(--bar);
 	color: white;
-	border-bottom: 2px solid #47c6ed;
+	border-bottom: 2px solid var(--line);
         padding-left: 4px;
 }
 

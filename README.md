@@ -65,7 +65,7 @@ Two decoupled halves joined by one repo and one deploy pipeline:
 - 🧠 **Skills** · ✍️ **Articles** (blog) · 🔭 **Web3 Finds** · 💬 **Microblog** ·
   📓 **Notepad** · ❓ **FAQ** · ☎️ **Webphone** toy.
 - ✒️ **Guestbook** — global, backed by Supabase; visitors leave messages everyone sees.
-- 🌗 Light/dark theme · retro Y2K styling · zero build step · relative-path portable.
+- 🌗 Dark-only theme with terracotta accents · retro Y2K styling · zero build step · relative-path portable.
 
 **The mind** (`backend/`)
 - 📊 Watches the market — BTC / ETH / SOL, the **Fear & Greed** index, what's trending.

@@ -1,58 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./favicon.png">
     <meta charset="UTF-8">
+  <meta name="color-scheme" content="only dark">
+  <style>html{color-scheme:only dark;background:#000}</style>
+  <meta name="theme-color" content="#000000">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fattoo's Guestbook</title>
-<link rel="stylesheet" href="./css/styles.css?v=blue5">
+<link rel="stylesheet" href="./css/styles.css?v=7">
 <style>
 .container {
     box-sizing: border-box;
     max-width: 900px;
     width: 100%;
-    background-color: white;
+    background-color: var(--paper);
     display: flex;
     justify-content: space-between;
     padding: 20px;
     margin-top: 10px;
     margin-bottom: 10px;
-    border: 6px solid #b9d8e8;
+    border: 6px solid var(--line);
     border-radius: 10px;
     height: 100%;
 }
 .content-wrapper, .content { box-sizing: border-box; }
 .content { max-width: 100%; }
 .gb { font-family: 'DotGothic16'; font-size: 16px; width: 100%; }
-.gb-form { border: 2px solid #5f93b3; border-radius: 8px; padding: 12px; margin-bottom: 16px; background:#f3f9fc; }
+.gb-form { border: 2px solid var(--accent); border-radius: 8px; padding: 12px; margin-bottom: 16px; background:var(--field); }
 .gb-form input, .gb-form textarea {
     width: 100%; box-sizing: border-box; font-family: 'DotGothic16'; font-size: 15px;
-    border: 2px solid #5f93b3; border-radius: 6px; padding: 6px 8px; margin: 4px 0 10px 0; background:#fff;
+    border: 2px solid var(--accent); border-radius: 6px; padding: 6px 8px; margin: 4px 0 10px 0; background:var(--field);
 }
 .gb-form textarea { height: 70px; resize: vertical; }
 .gb-sign {
     font-family: 'DotGothic16'; font-size: 16px; cursor: pointer;
-    background: #7db2d4; color: #fff; border: 2px solid #5f93b3;
-    border-radius: 8px; padding: 6px 18px; box-shadow: 3px 3px 0 #5f93b3;
+    background: var(--accent); color: #fff; border: 2px solid var(--accent);
+    border-radius: 8px; padding: 6px 18px; box-shadow: 3px 3px 0 var(--accent);
 }
-.gb-sign:hover { background: #5f93b3; }
+.gb-sign:hover { background: var(--accent); }
 .gb-sign:disabled { opacity: 0.5; cursor: default; box-shadow:none; }
-.gb-post { border: 2px solid #5f93b3; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background:#fff; }
-.gb-post .gb-meta { font-size: 12px; color: #5f93b3; margin: 0 0 4px 0; }
+.gb-post { border: 2px solid var(--accent); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; background:var(--field); }
+.gb-post .gb-meta { font-size: 12px; color: var(--accent); margin: 0 0 4px 0; }
 .gb-post .gb-name { font-weight: bold; }
 .gb-post p.gb-msg { margin: 0; line-height: 1.35; white-space: pre-wrap; word-break: break-word; }
 .gb-note { font-size: 11px; color: #777; margin-top: 4px; }
-.gb-status { font-size: 12px; color: #5f93b3; margin: 6px 0; }
+.gb-status { font-size: 12px; color: var(--accent); margin: 6px 0; }
 </style>
-  <link rel="stylesheet" href="./css/desktop.css?v=6">
+  <link rel="stylesheet" href="./css/desktop.css?v=7">
 </head>
 <body class="desk sheet">
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
+    <filter id="sky" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"> <feColorMatrix type="matrix" values=" 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 0 -1 0 -1.95"/> </filter>
+    <filter id="mascot" color-interpolation-filters="sRGB"> <feColorMatrix values="-.02 0 1.02 0 0 1.16 0 -.16 0 0 1.58 0 -.58 0 0 0 0 0 1 0"/> </filter>
+  </defs></svg>
   <header class="system-bar">
     <div class="system-path"><a href="./"><img src="./assets/images/fattoo.png" alt="" width="20" height="20">Fattoo</a><span>/</span><strong>Guestbook</strong></div>
     <nav aria-label="Main"><a href="./">Home</a><span aria-hidden="true">/</span><a href="./projects/">Skills</a><span aria-hidden="true">/</span><a href="./articles/">Articles</a><span aria-hidden="true">/</span><a href="./webweaver/">Web3 Finds</a><span aria-hidden="true">/</span><a href="./microblog.html">Microblog</a><span aria-hidden="true">/</span><a href="./guestbook.html" aria-current="page">Guestbook</a></nav>
   </header>
-<script src="./js/theme.js"></script>
 <script src="./js/supabase.js"></script>
     <div class="container">
         <div class="navbar">
