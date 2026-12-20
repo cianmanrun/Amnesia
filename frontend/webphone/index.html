@@ -8,11 +8,17 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../css/DotGothic16.css">
   <title>Fattoo's Webphone</title>
+  <link rel="stylesheet" href="../css/desktop.css?v=1">
 </head>
-<body>
-<div class="phone-container">
-	<a id="contacts-button" href="directory.html" target="screen"></a>
-	<a id="call-button" href="call.html" target="screen"></a>
+<body class="desk handset">
+  <header class="system-bar">
+    <div class="system-path"><a href="../"><img src="../assets/images/fattoo.png" alt="" width="20" height="20">Fattoo</a><span>/</span><strong>Webphone</strong></div>
+    <nav aria-label="Main"><a href="../">Home</a><span aria-hidden="true">/</span><a href="../projects/">Skills</a><span aria-hidden="true">/</span><a href="../articles/">Articles</a><span aria-hidden="true">/</span><a href="../webweaver/">Web3 Finds</a><span aria-hidden="true">/</span><a href="../microblog.html">Microblog</a><span aria-hidden="true">/</span><a href="../guestbook.html">Guestbook</a></nav>
+  </header>
+  <script src="../js/theme.js"></script>
+<main class="phone-window"><div class="phone-container">
+	<a id="contacts-button" aria-label="Contacts" href="directory.html" target="screen"></a>
+	<a id="call-button" aria-label="Dial" href="call.html" target="screen"></a>
 	<div class="device-content">
   <iframe src="call.html" style="width: 100%; height: 100%; border: none; box-sizing: border-box;  margin: 0;" name="screen"></iframe>
 	</div>
@@ -23,5 +29,6 @@
 <p>Press the left home button to go to the contacts list</p>
 <p>Press the back button to go back to the dial screen</p>
 </div>
+</main>
 </body>
 </html>

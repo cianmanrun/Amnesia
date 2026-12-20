@@ -137,8 +137,13 @@ body.dark .media-i-like img:hover {
   100% { opacity: 0; }
 }
   </style>
+  <link rel="stylesheet" href="./css/desktop.css?v=1">
 </head>
-<body>
+<body class="desk home">
+  <header class="system-bar">
+    <div class="system-path"><a href="./"><img src="./assets/images/fattoo.png" alt="" width="20" height="20">Fattoo</a><span>/</span><strong>Webspace</strong></div>
+    <nav aria-label="Main"><a href="./" aria-current="page">Home</a><span aria-hidden="true">/</span><a href="./projects/">Skills</a><span aria-hidden="true">/</span><a href="./articles/">Articles</a><span aria-hidden="true">/</span><a href="./webweaver/">Web3 Finds</a><span aria-hidden="true">/</span><a href="./microblog.html">Microblog</a><span aria-hidden="true">/</span><a href="./guestbook.html">Guestbook</a></nav>
+  </header>
   <div class="top-overlay">
     <img src="./assets/images/cloud-corner.png?v=5" width="380" style="margin: -32px; transform: scaleX(-1);">
   </div>
@@ -149,25 +154,19 @@ body.dark .media-i-like img:hover {
   <div class="bottom-overlay">
     <hr style="display:block; border:0px; height:62px; margin: 0; background-image: url('./assets/img/cloud-bottom-tile.png'); background-repeat: repeat-x; background-position: bottom left; background-size: auto 62px;">
   </div>
-  <div class="bottom-overlay" style="margin-left: 32px; margin-bottom: 32px; z-index: 0;">
-		<div class="casio-tv-container">
-		  <div class="device-content"><img id="img" src="./assets/gif/wizard-orb.gif"></div>
-		  <a id="left-button" href="#"></a>
-		  <a id="right-button" href="#"></a>
-		</div>
-		<script src="devices/casio-tv.js"></script>
-	</div>
   
+
+    <nav class="jump" aria-label="Page sections"><a href="#webspace">Webspace</a><a href="#feed">Feed</a><a href="#tools">Tools</a><a href="#media">Media</a></nav>
     <div class="container">
     
-<div class="microblog">
-<iframe src="./rsssynth/?v=blue12" class="responsive-iframe"></iframe>
+<div class="microblog" id="feed">
+<iframe title="Fattoo’s Feed" src="./rsssynth/?v=blue12" class="responsive-iframe"></iframe>
         </div>
         <div class="content-wrapper">
-            <div class="content">
+            <div class="content" id="webspace">
                 <h1 style="text-align: center;">Fattoo's Webspace</h1>
                 <hr>
-		<div class="image-with-text">
+		<div class="image-with-text bio">
 		    <div>
           <h2>About Me! <img src="./assets/gif/bread042.gif"></h2>
           <div style="font-family: 'DotGothic16'; font-size: 16px;">
@@ -184,7 +183,7 @@ body.dark .media-i-like img:hover {
 
         </div>
         <div>
-		     <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;"><img src="./assets/images/fattoo.png" width="252" height="252" style="object-fit:contain;box-sizing:border-box;padding:38px;"><p style="font-family: 'DotGothic16';">this is me &hearts;</p></div> 
+		     <div style="display: flex; justify-content: center; align-items: center; flex-direction: column;"><img alt="Fattoo" src="./assets/images/fattoo.png" width="252" height="252" style="object-fit:contain;box-sizing:border-box;padding:38px;"><p style="font-family: 'DotGothic16';">this is me &hearts;</p></div>
 			  </div>
 		</div>
 <div class="marquee-nonpause">
@@ -432,7 +431,7 @@ body.dark .media-i-like img:hover {
   </div>
 
   </div>
-  <div class="navbar">
+  <div class="navbar" id="tools">
 <div class="navigation-elements">
 <div class="marquee-nonpause">
 <div class="marquee-content"><p>
@@ -475,7 +474,7 @@ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓
     </li>
   </ul>
   </div>
-  <button class="pixel-button center" id="theme-toggle" style="margin-bottom: 20px;"></button>
+  <button class="pixel-button center" id="theme-toggle" aria-label="Switch color theme" style="margin-bottom: 20px;"></button>
   <script src="./js/theme.js"></script>
   <style>
   .music-player-box{box-sizing:border-box;width:auto;max-width:218px;margin:0 auto 24px auto;background-color:#b9d8e8;color:#4a4a4a;border:4px solid #5f93b3;border-radius:8px;box-shadow:4px 4px 0 #5f93b3;padding:6px 4px;text-align:center;overflow:hidden;}
@@ -507,9 +506,9 @@ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓
     <div id="musicplayer" class="center">
       <div class="songtitle">THIS WEEK 6/16/26: arcturus beaming - the crane wives</div>
       <table class="controls"><tbody><tr>
-        <td><div class="prev-track" onclick="prevTrack();"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg></div></td>
-        <td><div class="playpause-track" onclick="playpauseTrack();"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></td>
-        <td><div class="next-track" onclick="nextTrack();"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></div></td>
+        <td><div class="prev-track" tabindex="0" role="button" aria-label="Previous track" onclick="prevTrack();"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg></div></td>
+        <td><div class="playpause-track" tabindex="0" role="button" aria-label="Play or pause" onclick="playpauseTrack();"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></td>
+        <td><div class="next-track" tabindex="0" role="button" aria-label="Next track" onclick="nextTrack();"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></div></td>
       </tr></tbody></table>
       <div class="seeking">
         <div class="current-time">0:00</div>
@@ -524,7 +523,7 @@ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓
     <div class="songtitle">Token CA</div>
     <p style="margin:8px 4px 12px;"><span style="display:inline-block; width:170px; box-sizing:border-box; text-align:center; background:#3a6b8a; color:#fff; padding:3px 4px; border-radius:4px; font-size:11px; white-space:nowrap;">TBA</span></p>
     <div class="songtitle">&#9678; Wallet (SOL)</div>
-    <p style="margin:8px 4px 4px;"><span class="copy-addr" data-full="AoeBS7fjMyKqchUSXREvNs3PEkwmd1Np5Y49fdSeoPJv" onclick="copyAddr(this)" title="click to copy" style="cursor:pointer; display:inline-block; width:170px; box-sizing:border-box; text-align:center; background:#3a6b8a; color:#fff; padding:3px 4px; border-radius:4px; font-size:11px; white-space:nowrap;">AoeBS7&hellip;eoPJv &#10697;</span></p>
+    <p style="margin:8px 4px 4px;"><span class="copy-addr" tabindex="0" role="button" aria-label="Copy wallet address" data-full="AoeBS7fjMyKqchUSXREvNs3PEkwmd1Np5Y49fdSeoPJv" onclick="copyAddr(this)" title="click to copy" style="cursor:pointer; display:inline-block; width:170px; box-sizing:border-box; text-align:center; background:#3a6b8a; color:#fff; padding:3px 4px; border-radius:4px; font-size:11px; white-space:nowrap;">AoeBS7&hellip;eoPJv &#10697;</span></p>
 </div>
 <script>
 function copyAddr(el){
@@ -537,7 +536,25 @@ function copyAddr(el){
 }
 </script>
 <div class="warning"><p><b>Warning:</b><br>This website is not mobile-friendly.<br>This website <b>HATES</b> phones.<br>(/¯◡ ‿ ◡)/¯ ~ ┻━┻</p></div>
+<details class="tv-drawer"><summary>Pocket TV</summary>
+<div class="casio-tv-container">
+		  <div class="device-content"><img id="img" src="./assets/gif/wizard-orb.gif"></div>
+		  <a id="left-button" aria-label="Previous channel" href="#"></a>
+		  <a id="right-button" aria-label="Next channel" href="#"></a>
+		</div>
+		<script src="devices/casio-tv.js"></script>
+</details>
 </div>
 </div>
+<script>
+document.querySelectorAll('[role="button"][onclick]').forEach(function (control) {
+  control.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      control.click();
+    }
+  });
+});
+</script>
 </body>
 </html>
