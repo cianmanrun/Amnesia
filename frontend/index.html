@@ -127,7 +127,7 @@ body.dark .media-i-like img:hover {
   100% { opacity: 0; }
 }
   </style>
-  <link rel="stylesheet" href="./css/desktop.css?v=2">
+  <link rel="stylesheet" href="./css/desktop.css?v=3">
 </head>
 <body class="desk home">
   <header class="system-bar">
@@ -513,7 +513,17 @@ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓
     <div class="songtitle">Token CA</div>
     <p style="margin:8px 4px 12px;"><span style="display:inline-block; width:170px; box-sizing:border-box; text-align:center; background:#3a6b8a; color:#fff; padding:3px 4px; border-radius:4px; font-size:11px; white-space:nowrap;">TBA</span></p>
 </div>
-<div class="tv-stand">
+<div class="record-stage" aria-hidden="true">
+  <div class="record-scene">
+    <div class="record-plane">
+      <img class="record" src="./assets/images/gdcd.png" width="500" height="500" alt="">
+    </div>
+    <img class="figures" src="./assets/gif/brainpicking.gif" width="288" height="320" alt="">
+  </div>
+</div>
+</div>
+</div>
+<div class="tv-corner">
   <div class="casio-tv-container" role="group" aria-label="Pocket TV">
     <div class="device-content"><img id="img" alt="Pocket TV screen" src="./assets/gif/wizard-orb.gif"></div>
     <a id="left-button" aria-label="Previous channel" title="Previous channel" href="#"></a>
@@ -521,8 +531,6 @@ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓
   </div>
 </div>
 <script src="devices/casio-tv.js"></script>
-</div>
-</div>
 <script>
 document.querySelectorAll('[role="button"][onclick]').forEach(function (control) {
   control.addEventListener('keydown', function (event) {
