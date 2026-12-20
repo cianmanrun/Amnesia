@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- The blue field has low red and high blue. Keep warm stars and highlights opaque. -->
+  <filter id="sky" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="
+      1 0 0 0 0
+      0 1 0 0 0
+      0 0 1 0 0
+      4 0 -1 0 -1.95"/>
+  </filter>
+</svg>

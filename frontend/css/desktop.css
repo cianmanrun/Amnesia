@@ -20,8 +20,14 @@ body.desk.dark {
 html:has(body.desk) { margin:0; padding:0; background:none; height:auto }
 body.desk {
   margin:0; padding:0; width:100%; min-height:100vh; height:auto; display:block;
-  color:var(--ink); background:#7db2d4 url("../assets/background/star-bg-blue.webp") repeat fixed;
+  color:var(--ink); background:#d97757; isolation:isolate;
   font:13px/1.48 var(--ui); position:static; transform:none; overflow-wrap:anywhere;
+}
+/* Reveal the clay desktop through the cool pixels of the original animated tile. */
+body.desk:not(.screen):not(.feed)::before {
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:url("../assets/background/star-bg-blue.webp") repeat;
+  filter:url("../assets/background/stars.svg#sky");
 }
 .desk *, .desk *::before,.desk *::after { scrollbar-color:#777d7f #d1d3d2 }
 .desk :is(a,a:visited),body.desk.dark a {color:var(--link);text-decoration:underline;text-underline-offset:2px}
