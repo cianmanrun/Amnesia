@@ -33,22 +33,6 @@
 .flip-y {
   transform: scaleY(-1); 
 }
-.top-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: -9999;
-}
-
-.bottom-overlay {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  z-index: 9999;
-}
-
 .tooltip {
   position: relative;
   display: inline-block;
@@ -127,25 +111,13 @@ body.dark .media-i-like img:hover {
   100% { opacity: 0; }
 }
   </style>
-  <link rel="stylesheet" href="./css/desktop.css?v=5">
+  <link rel="stylesheet" href="./css/desktop.css?v=6">
 </head>
 <body class="desk home">
   <header class="system-bar">
     <div class="system-path"><a href="./"><img src="./assets/images/fattoo.png" alt="" width="20" height="20">Fattoo</a><span>/</span><strong>Webspace</strong></div>
     <nav aria-label="Main"><a href="./" aria-current="page">Home</a><span aria-hidden="true">/</span><a href="./projects/">Skills</a><span aria-hidden="true">/</span><a href="./articles/">Articles</a><span aria-hidden="true">/</span><a href="./webweaver/">Web3 Finds</a><span aria-hidden="true">/</span><a href="./microblog.html">Microblog</a><span aria-hidden="true">/</span><a href="./guestbook.html">Guestbook</a></nav>
   </header>
-  <div class="top-overlay">
-    <img src="./assets/images/cloud-corner.png?v=5" width="380" style="margin: -32px; transform: scaleX(-1);">
-  </div>
-  <div class="top-overlay" style="text-align: right;">
-    <img src="./assets/images/cloud-corner.png?v=5" width="380" style="margin: -32px;">
-  </div>
-
-  <div class="bottom-overlay">
-    <hr style="display:block; border:0px; height:62px; margin: 0; background-image: url('./assets/img/cloud-bottom-tile.png'); background-repeat: repeat-x; background-position: bottom left; background-size: auto 62px;">
-  </div>
-  
-
     <nav class="jump" aria-label="Page sections"><a href="#webspace">Webspace</a><a href="#feed">Feed</a><a href="#tools">Tools</a><a href="#media">Media</a></nav>
     <div class="container">
     

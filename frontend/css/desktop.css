@@ -20,10 +20,10 @@ body.desk.dark {
 html:has(body.desk) { margin:0; padding:0; background:none; height:auto }
 body.desk {
   margin:0; padding:0; width:100%; min-height:100vh; height:auto; display:block;
-  color:var(--ink); background:#d97757; isolation:isolate;
+  color:var(--ink); background:#000000; isolation:isolate;
   font:13px/1.48 var(--ui); position:static; transform:none; overflow-wrap:anywhere;
 }
-/* Reveal the clay desktop through the cool pixels of the original animated tile. */
+/* Reveal the black desktop through the cool pixels of the original animated tile. */
 body.desk:not(.screen):not(.feed)::before {
   content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
   background:url("../assets/background/star-bg-blue.webp") repeat;
@@ -52,10 +52,6 @@ body.desk .system-bar a,body.desk.dark .system-bar a {color:#fff;white-space:now
 .desk .system-bar span {color:#ced2d3}
 .desk .system-bar a:hover,.desk .system-bar a[aria-current] {background:#343c40;outline:1px solid #8d9598}
 .desk .jump {display:none}
-.desk .top-overlay,.desk .bottom-overlay {pointer-events:none}
-.desk .top-overlay {top:42px;z-index:-1}
-.desk .top-overlay img {width:clamp(160px,18vw,300px)}
-.desk .bottom-overlay hr {height:32px!important;background-size:auto 32px!important}
 .desk .casio-tv-container {pointer-events:auto}
 .desk:is(.home,.skills,.sheet)>.container {
   box-sizing:border-box;position:relative;display:grid;align-items:start;
@@ -251,7 +247,6 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
   .desk.home .navbar {grid-row:1;grid-column:2}
   body.desk:is(.home,.skills,.sheet) :is(.content-wrapper,.navbar,.content-wrapper>.content) {height:auto;max-height:none}
   .desk.home .content-wrapper>.content {overflow:hidden}
-  .desk.home .bottom-overlay hr {height:20px!important;background-size:auto 20px!important}
   .desk.home .cool-pattern+.invertable-border img {max-width:70px}
   .desk.skills>.container {grid-template-columns:minmax(0,1fr) 210px}
   .desk.sheet>.container {grid-template-columns:175px minmax(0,1fr)}
@@ -320,11 +315,9 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
 }
 
 /* Keep the paper inside its frame at narrow window widths. */
-.desk .top-overlay {overflow:clip}
 .desk.home .content {container-type:inline-size}
 .desk.home .content>img {display:block;max-width:100%;height:auto}
 .desk.home .content>center {overflow:clip}
-.desk .top-overlay {contain:paint}
 .desk .music-player-box .seeking {font-variant-numeric:tabular-nums}
 .desk .microblog {isolation:isolate}
 .desk.home .button-pattern-2 .image-with-text {height:auto!important;align-items:stretch}
