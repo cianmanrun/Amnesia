@@ -500,26 +500,26 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
 }
 .memory-track {display:flex;width:max-content;animation:dog-run 13s linear infinite}
 .memory-track>div {
-  display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  display:flex;align-items:flex-end;justify-content:center;white-space:nowrap;
   min-width:100cqi;box-sizing:border-box;padding-right:4cqi;
-  height:clamp(72px,14cqi,100px)
+  height:clamp(46px,9cqi,64px)
 }
 /* The lowest paw ends at row 184 of 225. Move the transparent margin below the rail. */
 .memory-track img {
-  display:block;width:auto;height:100%;align-self:flex-end;
+  display:block;width:auto;height:125%;align-self:flex-end;
   transform:translateY(calc(18.22% - 1px)) scaleX(-1)
 }
 .memory-track span {
-  color:white;font:400 clamp(26px,5.1cqi,40px)/1 Impact,"Arial Black",sans-serif;
+  margin-bottom:3px;color:white;font:400 clamp(26px,5.1cqi,40px)/1 Impact,"Arial Black",sans-serif;
   letter-spacing:.01em;-webkit-text-stroke:.105em #170f0b;paint-order:stroke fill;
   text-shadow:.07em .09em #170f0b
 }
 @keyframes dog-run {to {transform:translateX(-50%)}}
-.memory-run:is(:hover,:focus-visible) .memory-track {animation-play-state:paused}
+.memory-run:focus-visible .memory-track {animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){
   .memory-track {animation:none;width:100%}
-  .memory-track>div {min-width:0;width:100%;white-space:normal;text-wrap:balance}
+  .memory-track>div {min-width:0;width:100%;height:auto;min-height:clamp(46px,9cqi,64px);white-space:normal;text-wrap:balance}
   .memory-track>div+div {display:none}
-  .memory-track img {width:28%;height:auto;max-height:100%;object-fit:contain;object-position:bottom}
+  .memory-track img {width:min(28%,100px);height:auto;max-height:none;object-fit:contain;object-position:bottom}
   .memory-track span {font-size:clamp(17px,5cqi,38px)}
 }
