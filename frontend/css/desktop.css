@@ -552,3 +552,19 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
   .desk.home .contact-links .social-icons>a:nth-child(6) {grid-column:2/6}
   .desk.home .contact-links .social-icons>a:nth-child(7) {grid-column:6/10}
 }
+
+/* Two identical reels meet at the loop boundary. Only the first is in the tab order. */
+.desk.home .content>.claudia-films {
+  padding:7px 0;background:#100f0e;box-shadow:var(--inset);margin:3px 0 7px;
+  scrollbar-width:none
+}
+.claudia-films .marquee-content,.film-reel {display:flex;width:max-content}
+.claudia-films .marquee-content {animation-duration:54s}
+.film-reel a {display:block;margin-right:4px}
+.film-reel img {display:block;height:clamp(64px,11.5cqi,82px);width:auto;aspect-ratio:16/9;object-fit:cover}
+.film-reel a:is(:hover,:focus-visible) {outline:2px solid var(--accent);outline-offset:-2px}
+.claudia-films:has(:focus-visible) .marquee-content {animation:none}
+.claudia-films:has(:focus-visible) .film-reel[aria-hidden] {display:none}
+@media(prefers-reduced-motion:reduce) {
+  .claudia-films .film-reel[aria-hidden] {display:none}
+}
