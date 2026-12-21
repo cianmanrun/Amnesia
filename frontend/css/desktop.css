@@ -466,7 +466,6 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
 .desk.home .bio .icon-container a {background:var(--field)}
 
 .desk a[aria-disabled="true"] {cursor:default;text-decoration:none}
-.desk.home .icon-container a[aria-disabled="true"]::after {content:"TBA";display:block;color:var(--accent);font:10px/1.45 var(--ui)}
 .desk.home .claudia-badge {display:inline-flex;align-items:center;justify-content:center;gap:5px;width:88px;height:31px;background:#000;color:var(--accent);border:1px solid var(--line);font:bold 12px var(--ui)}
 .desk.home .claudia-badge img {width:21px;height:21px}
 
