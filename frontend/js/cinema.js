@@ -5,12 +5,12 @@
   const warning = box.querySelector('.mv-warning');
   const error = box.querySelector('.mv-error');
   const stamps = document.querySelectorAll('.claudia-stamps [data-film]');
-  const music = document.querySelector('#xk-music');
+  const radio = window.bindClaudiaRadio({ film, list, select, play, error });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const native = film.canPlayType('application/vnd.apple.mpegurl');
   const library = new URL('vendor/hls.light.min.js', document.currentScript.src);
   let ready, stream, revision = 0, inView = false, resume = false;
-  const visible = () => !document.hidden && (inView || document.fullscreenElement === film || film.webkitDisplayingFullscreen);
+  const visible = () => (!film.muted && film.volume > 0) || !document.hidden && (inView || document.fullscreenElement === film || film.webkitDisplayingFullscreen);
 
   // Load the local HLS decoder only when a film is actually requested.
   function decoder() {
@@ -29,6 +29,7 @@
     stream = null;
     resume = false;
     error.hidden = false;
+    radio.message('Couldn’t load this song. Press play to retry.');
   }
 
   function play() {
@@ -39,6 +40,7 @@
       if (id !== revision || e.name === 'AbortError') return;
       // Native controls remain usable if autoplay requires a tap.
       if (e.name !== 'NotAllowedError') failed();
+      else if (!film.muted) radio.message('Press play to listen.');
     });
   }
 
@@ -53,6 +55,8 @@
       else stamp.removeAttribute('aria-current');
     });
     error.hidden = true;
+    radio.heading();
+    radio.message('');
     warning.hidden = !entry.dataset.warning;
     warning.textContent = warning.hidden ? '' : 'Photosensitivity · ' + entry.dataset.warning;
     box.querySelector('.mv-count').textContent = String(list.selectedIndex + 1).padStart(2, '0') + '/' + n;
@@ -108,14 +112,7 @@
   film.addEventListener('ended', () => select(list.selectedIndex + 1));
   film.addEventListener('error', () => { if (film.error && film.hasAttribute('src')) failed(); });
 
-  // The sidebar radio and the films should never compete for sound.
-  function quietRadio() {
-    if (!film.muted && film.volume && !film.paused && music && !music.paused) {
-      if (typeof pauseTrack === 'function') pauseTrack();
-      else music.pause();
-    }
-  }
-  film.addEventListener('playing', quietRadio);
-  film.addEventListener('volumechange', quietRadio);
-  music?.addEventListener('play', () => { film.muted = true; });
+  film.addEventListener('volumechange', () => {
+    if (film.muted || !film.volume) syncVisibility();
+  });
 })();

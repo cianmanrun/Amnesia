@@ -91,7 +91,9 @@
   100% { opacity: 0; }
 }
   </style>
-  <link rel="stylesheet" href="./css/desktop.css?v=turn1">
+  <link rel="stylesheet" href="./css/desktop.css?v=radio1">
+  <script defer src="./js/supabase.js"></script>
+  <script defer src="./js/mint.js?v=mint1"></script>
 </head>
 <body class="desk home">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
@@ -165,8 +167,8 @@
 		  <a href="https://github.com/anabologyco-maker/claudia-bot" target="_blank" rel="noopener noreferrer" aria-label="GitHub — Claudia toolkit by anabology on GitHub" title="Claudia toolkit by anabology on GitHub"><div class="github-icon"></div></a>
 		  <a href="https://www.reddit.com/search/?q=Claudia%20anabology" target="_blank" rel="noopener noreferrer" aria-label="Reddit — Search Reddit for Claudia and anabology" title="Search Reddit for Claudia and anabology"><div class="reddit-icon"></div></a>
           <a href="https://claudia.gallery/" target="_blank" rel="noopener noreferrer" aria-label="Website — Claudia Gallery" title="Claudia Gallery"><div class="website-icon"><img src="./assets/gif/world.gif" width="32" height="32" alt="">Website</div></a>
-		  <a href="https://pump.fun/" target="_blank" rel="noopener noreferrer" aria-label="pump.fun — pump.fun homepage" title="pump.fun homepage"><div class="pumpfun-icon"></div></a>
-		  <a href="https://dexscreener.com/" target="_blank" rel="noopener noreferrer" aria-label="DEX Screener — DEX Screener homepage" title="DEX Screener homepage"><div class="dex-icon"></div></a>
+		  <a data-pump href="https://pump.fun/" target="_blank" rel="noopener noreferrer" aria-label="pump.fun — pump.fun homepage" title="pump.fun homepage"><div class="pumpfun-icon"></div></a>
+		  <a data-dex href="https://dexscreener.com/" target="_blank" rel="noopener noreferrer" aria-label="DEX Screener — DEX Screener homepage" title="DEX Screener homepage"><div class="dex-icon"></div></a>
 		  </div>
   </div>
 </div>
@@ -244,7 +246,8 @@
     <a class="mv-credit" href="https://claudia.gallery/escape-velocity/" target="_blank" rel="noopener noreferrer" title="Claudia by anabology · View the original film">Claudia.gallery</a>
   </div>
 </section>
-<script defer src="./js/cinema.js?v=stamps2"></script>
+<script defer src="./js/musicplayer.js?v=radio1"></script>
+<script defer src="./js/cinema.js?v=radio1"></script>
 
 <section class="claudia-stamps" aria-label="Claudia’s stamp collection">
   <div class="postage">
@@ -496,28 +499,28 @@ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓ NAVIGATION ↓
   .music-player-box input[type=range]::-moz-range-track{width:100%;height:8px;cursor:pointer;background:#fff;border:2px groove #c0c0c0;}
   .music-player-box input[type="range"]::-moz-range-progress{background-image:url("./assets/img/player/stars3.gif");background-size:100px;height:8px;}
   .music-player-box input[type=range]::-moz-range-thumb{background:url("./assets/img/player/nyancat.gif");background-repeat:no-repeat;background-size:contain;border:0;border-radius:0;transform:translateY(2px);height:18px;width:38px;cursor:pointer;}
-  .music-player-box audio{display:none;}
+
   </style>
   <div class="music-player-box">
     <div id="musicplayer" class="center">
-      <div class="songtitle">ON REPEAT · arcturus beaming - the crane wives</div>
+      <div class="songtitle">Escape Velocity · Claudia</div>
       <table class="controls"><tbody><tr>
-        <td><div class="prev-track" tabindex="0" role="button" aria-label="Previous track" onclick="prevTrack();"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg></div></td>
-        <td><div class="playpause-track" tabindex="0" role="button" aria-label="Play or pause" onclick="playpauseTrack();"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></td>
-        <td><div class="next-track" tabindex="0" role="button" aria-label="Next track" onclick="nextTrack();"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></div></td>
+        <td><div class="prev-track" tabindex="0" role="button" aria-label="Previous track"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg></div></td>
+        <td><div class="playpause-track" tabindex="0" role="button" aria-label="Play or pause"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></td>
+        <td><div class="next-track" tabindex="0" role="button" aria-label="Next track"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></div></td>
       </tr></tbody></table>
       <div class="seeking">
         <div class="current-time">0:00</div>
-        <input type="range" min="1" max="100" value="1" class="seek_slider" onchange="seekTo()">
-        <div class="total-duration">4:29</div>
+        <input type="range" min="0" max="100" step="0.1" value="0" class="seek_slider" aria-label="Song position" disabled>
+        <div class="total-duration">5:06</div>
       </div>
-      <audio id="xk-music" src="https://files.catbox.moe/izak6f.mp3"></audio>
+      <div class="radio-status" role="status" hidden></div>
     </div>
   </div>
-  <script src="./js/musicplayer.js?v=2"></script>
+
 <div class="music-player-box">
     <div class="songtitle">Token CA</div>
-    <p style="margin:8px 4px 12px;"><span style="display:inline-block; width:170px; box-sizing:border-box; text-align:center; background:var(--field); color:var(--accent); padding:3px 4px; border-radius:4px; font-size:11px; white-space:nowrap;">TBA</span></p>
+    <div class="token-info" aria-live="polite"><a data-mint target="_blank" rel="noopener noreferrer" style="overflow-wrap:anywhere">TBA</a><button type="button" data-copy-mint hidden>Copy CA</button></div>
 </div>
 <div class="record-stage" aria-hidden="true">
   <div class="record-scene">
