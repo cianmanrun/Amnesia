@@ -469,3 +469,25 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
 .desk.home .icon-container a[aria-disabled="true"]::after {content:"TBA";display:block;color:var(--accent);font:10px/1.45 var(--ui)}
 .desk.home .claudia-badge {display:inline-flex;align-items:center;justify-content:center;gap:5px;width:88px;height:31px;background:#000;color:var(--accent);border:1px solid var(--line);font:bold 12px var(--ui)}
 .desk.home .claudia-badge img {width:21px;height:21px}
+
+/* Hang from the top bar without intercepting links or clipping the swinging feet. */
+.desk.home .hanging-cage {
+  position:absolute;right:0;top:100%;width:clamp(90px,8.25vw,146px);
+  pointer-events:none;user-select:none
+}
+.desk.home .hanging-cage img {display:block;width:100%;height:auto}
+@media(min-width:741px) and (max-width:1630px){
+  .desk.home .navigation-elements img[src$="/new6.gif"] {left:96px}
+}
+@media(max-width:740px){
+  .desk.home .hanging-cage {top:0;width:50px}
+  .desk.home .system-bar {padding-right:50px}
+}
+@media(max-width:380px){
+  .desk.home .system-bar nav {gap:2px}
+  .desk.home .system-bar nav a {padding-inline:1px}
+}
+@media(max-width:350px){
+  .desk.home .system-bar {padding-right:10px}
+  .desk.home .hanging-cage {width:31px}
+}
