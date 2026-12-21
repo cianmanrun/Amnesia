@@ -525,9 +525,9 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
 }
 
 .desk.home .contact-links {display:flex;flex-direction:column}
-.desk.home .contact-links+.invertable-border img {width:auto;max-height:218px}
+.desk.home .contact-links+.invertable-border img {width:auto;max-height:130px}
 .desk.home .contact-links .social-icons.icon-container {
-  grid-template-columns:repeat(5,minmax(0,1fr));gap:3px
+  grid-template-columns:repeat(6,minmax(0,1fr)) minmax(84px,1fr);gap:3px
 }
 .desk.home .social-icons .website-icon img,
 .desk.home .social-icons a>div::before {
@@ -537,3 +537,19 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
   content:"";background:url("../assets/images/x-icon.svg") center/contain no-repeat
 }
 .desk.home .social-icons .mail-icon::after {content:"Email"}
+
+.desk.home .social-icons .pumpfun-icon::before {
+  content:"";background:url("../assets/images/pumpfun.png") center/contain no-repeat
+}
+.desk.home .social-icons .dex-icon::before {
+  content:"";background:url("../assets/images/dexscreener.png") center/contain no-repeat
+}
+@container (max-width:500px) {
+  .desk.home .contact-links+.invertable-border img {max-height:202px}
+  .desk.home .contact-links .social-icons.icon-container {
+    grid-template-columns:repeat(10,minmax(0,1fr));gap:12px 0
+  }
+  .desk.home .contact-links .social-icons>a {grid-column:span 2}
+  .desk.home .contact-links .social-icons>a:nth-child(6) {grid-column:2/6}
+  .desk.home .contact-links .social-icons>a:nth-child(7) {grid-column:6/10}
+}
