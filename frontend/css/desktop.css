@@ -662,3 +662,30 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
 @media (prefers-reduced-motion:reduce) {
   .portraits .portrait-strip[aria-hidden] {display:none}
 }
+
+/* Claudia's flat, eight-point hair clip. Keep the original 22px icon slot. */
+.navigation-elements .nav-clip {
+  display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;
+  color:#d97757;pointer-events:none;
+}
+.nav-clip::before {
+  content:"";width:15px;height:20px;background:currentColor;
+  clip-path:polygon(34% 0,53% 11%,71% 0,79% 24%,100% 28%,89% 49%,99% 73%,76% 74%,
+    65% 100%,49% 87%,25% 100%,25% 76%,0 72%,15% 51%,2% 28%,25% 24%);
+  transform:rotate(-6deg);
+}
+.navigation-elements a:is(:hover,:focus-visible) .nav-clip {color:#ffae87}
+@media (prefers-reduced-motion:no-preference) {
+  .nav-clip::before {animation:clip-sway 3s ease-in-out infinite;animation-delay:var(--beat,0s)}
+  .navigation-elements li:nth-child(2) {--beat:-2.84s}
+  .navigation-elements li:nth-child(3) {--beat:-2.68s}
+  .navigation-elements li:nth-child(4) {--beat:-2.52s}
+  .navigation-elements li:nth-child(5) {--beat:-2.36s}
+  .navigation-elements li:nth-child(6) {--beat:-2.20s}
+}
+@keyframes clip-sway {
+  0%,60%,100% {transform:rotate(-6deg)}
+  14% {transform:translateY(-1px) rotate(10deg)}
+  30% {transform:rotate(-13deg)}
+  45% {transform:rotate(1deg)}
+}
