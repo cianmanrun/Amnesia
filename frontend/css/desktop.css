@@ -663,29 +663,21 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
   .portraits .portrait-strip[aria-hidden] {display:none}
 }
 
-/* Claudia's flat, eight-point hair clip. Keep the original 22px icon slot. */
+/* 120 orthographic views of the bevelled clip, rendered by tools/render_clip.py. */
 .navigation-elements .nav-clip {
-  display:grid;place-items:center;flex:0 0 22px;width:22px;height:22px;
-  color:#d97757;pointer-events:none;
+  display:block;flex:0 0 22px;width:22px;height:22px;pointer-events:none
 }
 .nav-clip::before {
-  content:"";width:15px;height:20px;background:currentColor;
-  clip-path:polygon(34% 0,53% 11%,71% 0,79% 24%,100% 28%,89% 49%,99% 73%,76% 74%,
-    65% 100%,49% 87%,25% 100%,25% 76%,0 72%,15% 51%,2% 28%,25% 24%);
-  transform:rotate(-6deg);
+  content:"";display:block;width:100%;height:100%;
+  background:url("../assets/images/clip-turn.png") no-repeat 0 0/12000% 100%
 }
-.navigation-elements a:is(:hover,:focus-visible) .nav-clip {color:#ffae87}
+.navigation-elements a:is(:hover,:focus-visible) .nav-clip {filter:brightness(1.22)}
 @media (prefers-reduced-motion:no-preference) {
-  .nav-clip::before {animation:clip-sway 3s ease-in-out infinite;animation-delay:var(--beat,0s)}
-  .navigation-elements li:nth-child(2) {--beat:-2.84s}
-  .navigation-elements li:nth-child(3) {--beat:-2.68s}
-  .navigation-elements li:nth-child(4) {--beat:-2.52s}
-  .navigation-elements li:nth-child(5) {--beat:-2.36s}
-  .navigation-elements li:nth-child(6) {--beat:-2.20s}
+  .nav-clip::before {animation:clip-turn 4s steps(120,end) infinite;animation-delay:var(--phase,0s)}
+  .navigation-elements li:nth-child(2) {--phase:-0.333s}
+  .navigation-elements li:nth-child(3) {--phase:-0.667s}
+  .navigation-elements li:nth-child(4) {--phase:-1.0s}
+  .navigation-elements li:nth-child(5) {--phase:-1.333s}
+  .navigation-elements li:nth-child(6) {--phase:-1.667s}
 }
-@keyframes clip-sway {
-  0%,60%,100% {transform:rotate(-6deg)}
-  14% {transform:translateY(-1px) rotate(10deg)}
-  30% {transform:rotate(-13deg)}
-  45% {transform:rotate(1deg)}
-}
+@keyframes clip-turn {to {background-position-x:-2640px}}
