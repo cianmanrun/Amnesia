@@ -504,7 +504,11 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
   min-width:100cqi;box-sizing:border-box;padding-right:4cqi;
   height:clamp(72px,14cqi,100px)
 }
-.memory-track img {display:block;width:auto;height:100%;transform:scaleX(-1)}
+/* The lowest paw ends at row 184 of 225. Move the transparent margin below the rail. */
+.memory-track img {
+  display:block;width:auto;height:100%;align-self:flex-end;
+  transform:translateY(calc(18.22% - 1px)) scaleX(-1)
+}
 .memory-track span {
   color:white;font:400 clamp(26px,5.1cqi,40px)/1 Impact,"Arial Black",sans-serif;
   letter-spacing:.01em;-webkit-text-stroke:.105em #170f0b;paint-order:stroke fill;
@@ -516,6 +520,6 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
   .memory-track {animation:none;width:100%}
   .memory-track>div {min-width:0;width:100%;white-space:normal;text-wrap:balance}
   .memory-track>div+div {display:none}
-  .memory-track img {max-width:28%;object-fit:contain}
+  .memory-track img {width:28%;height:auto;max-height:100%;object-fit:contain;object-position:bottom}
   .memory-track span {font-size:clamp(17px,5cqi,38px)}
 }
