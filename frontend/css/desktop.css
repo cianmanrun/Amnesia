@@ -414,7 +414,7 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
 @container (max-width:325px){
   .desk.home .phone-container {zoom:.53}
   .desk.home .cool-pattern .icon-container {font-size:9px}
-  .desk.home .cool-pattern .icon-container:has(>a:nth-child(5)) {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .desk.home .cool-pattern .icon-container:not(.social-icons):has(>a:nth-child(5)) {grid-template-columns:repeat(3,minmax(0,1fr))}
   .desk.home .cool-pattern .icon-container>a {font-size:10px}
 }
 @media(max-width:740px){
@@ -523,3 +523,17 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
   .memory-track img {width:min(28%,100px);height:auto;max-height:none;object-fit:contain;object-position:bottom}
   .memory-track span {font-size:clamp(17px,5cqi,38px)}
 }
+
+.desk.home .contact-links {display:flex;flex-direction:column}
+.desk.home .contact-links+.invertable-border img {width:auto;max-height:218px}
+.desk.home .contact-links .social-icons.icon-container {
+  grid-template-columns:repeat(5,minmax(0,1fr));gap:3px
+}
+.desk.home .social-icons .website-icon img,
+.desk.home .social-icons a>div::before {
+  display:block;width:32px;height:32px;line-height:0;margin:0 auto 4px
+}
+.desk.home .social-icons .x-icon::before {
+  content:"";background:url("../assets/images/x-icon.svg") center/contain no-repeat
+}
+.desk.home .social-icons .mail-icon::after {content:"Email"}
