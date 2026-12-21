@@ -137,7 +137,6 @@ body.desk .system-bar a:hover,body.desk .system-bar a[aria-current] {background:
 .desk .image-with-text {min-width:0}
 .desk.home .button-background-color {color:var(--ink)!important;background:var(--panel);padding:9px 2px}
 .desk .invertable-border {border-color:var(--line)!important}
-.desk .button-pattern,.desk .button-pattern-2 {border-color:var(--edge)}
 .desk.home .content>div.invert {background-color:var(--panel)}
 .desk .tooltiptext {font:12px/1.35 var(--ui);border:1px solid #333}
 
@@ -158,8 +157,6 @@ body.desk.feed,body.desk.screen {min-height:100vh;background:var(--paper);box-si
 .desk.home .navbar {height:fit-content;max-height:100%}
 .desk.home .bio>div:last-child img {border:1px solid var(--edge);box-shadow:inset 2px 2px var(--chrome),1px 1px var(--hi)}
 .desk.home .content>.marquee-nonpause:hover .marquee-content {animation-play-state:paused}
-.desk.home #ft-rot p {font-family:var(--ui)!important;color:var(--ink)!important}
-.desk.home #ft-rot #ft-g {font:12px var(--mono)!important;color:var(--link)!important}
 .desk.home .content>.invert {min-height:155px;height:auto!important;background:var(--paper);border:1px solid var(--edge)!important;box-shadow:var(--inset);filter:none}
 .desk.home #media .nice-box-content img {max-width:100%}
 .desk.home .nice-box .title {white-space:normal;overflow-wrap:anywhere}
@@ -313,14 +310,7 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
 .desk.home .content>center {overflow:clip}
 .desk .music-player-box .seeking {font-variant-numeric:tabular-nums}
 .desk .microblog {isolation:isolate}
-.desk.home .button-pattern-2 .image-with-text {height:auto!important;align-items:stretch}
-.desk.home .button-pattern-2 .button-container {flex:1;min-width:0;align-self:stretch;margin:0}
-.desk.home .button-pattern-2 .invertable-border {width:min(69%,400px);min-width:0;border:0}
-.desk.home .button-pattern-2 .invertable-border img {width:100%;height:auto}
-.desk.home .button-pattern-2 .button-container img {width:100%;height:100%!important;object-fit:contain;object-position:left;max-height:275px}
-.desk.home .button-pattern .button-container {min-width:0}
 .desk.home .button-background-color>p {font:13px/1.45 var(--ui)!important}
-.desk.home .button-pattern .invertable-border img {max-width:18cqw;object-fit:contain}
 .desk.home #media>.marquee-nonpause {background:var(--bar)}
 .desk.home #media .cool-text {font:bold 11px/24px var(--ui);color:#fff}
 .desk.home .bio .icon-container {max-width:none}
@@ -593,4 +583,47 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
   .mv-deck select {grid-column:1/-1;grid-row:1;width:100%}
   .mv-deck button,.mv-deck select {height:33px}
   .mv-deck button {padding:0 13px}
+}
+
+/* Perforated paper around original Claudia gallery stills. */
+.claudia-stamps {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.65cqi,14px);
+  background:#141311;padding:clamp(9px,2cqi,15px);box-shadow:var(--inset);margin:5px 0 7px
+}
+.desk.home .claudia-stamps a.postage {
+  --stock:#f4e5cb;--hole:radial-gradient(circle at center,transparent 1.65px,#000 1.95px);
+  display:block;position:relative;min-width:0;padding:7px 7px 5px;
+  background:var(--stock);color:#2b201a;text-decoration:none;
+  mask:var(--hole) left -3.5px top -3.5px/7px 7px repeat-x,
+       var(--hole) left -3.5px bottom -3.5px/7px 7px repeat-x,
+       var(--hole) top -3.5px left -3.5px/7px 7px repeat-y,
+       var(--hole) top -3.5px right -3.5px/7px 7px repeat-y,
+       linear-gradient(#000 0 0) center/calc(100% - 6px) calc(100% - 6px) no-repeat;
+}
+.claudia-stamps .postage img {display:block;width:100%;height:auto;aspect-ratio:1.86;object-fit:cover;outline:1px solid #38271f77;outline-offset:-1px}
+.postage span {display:flex;gap:4px;align-items:center;margin-top:3px;white-space:nowrap;font:bold clamp(9px,1.65cqi,12px)/15px var(--ui)}
+.postage b {font:bold 12px/14px var(--mono);letter-spacing:-.04em;color:#ab3c20;border-right:1px solid #85573d77;padding-right:4px}
+.desk.home .claudia-stamps .postage:nth-child(4n+2) {--stock:#ecd4c3}
+.desk.home .claudia-stamps .postage:nth-child(4n+3) {--stock:#d8e1dd}
+.desk.home .claudia-stamps .postage:nth-child(4n) {--stock:#e6dfcf}
+.postage:nth-child(3n+1)::after {
+  content:"CLAUDIA\A 00:00\A UTC";white-space:pre;position:absolute;right:1px;top:1px;
+  width:37px;height:37px;display:grid;place-content:center;
+  text-align:center;font:bold 8px/9px var(--mono);color:#381d13;
+  border-radius:50%;border:3px double;transform:rotate(-21deg);background:#f3e3c977;opacity:.85
+}
+.desk.home .claudia-stamps a.postage:is(:hover,:focus-visible) {--stock:#ffe1ad;transform:translateY(-2px);outline:none}
+.desk.home .claudia-stamps a.postage[aria-current] {--stock:#f39972}
+.postage[aria-current] b {color:#421c0d}
+@container (max-width:600px) {
+  .claudia-stamps {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .postage span {font-size:clamp(9px,2.1cqi,11px)}
+}
+@container (max-width:460px) {
+  .claudia-stamps {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .postage span {font-size:clamp(9px,3cqi,12px)}
+}
+@container (max-width:330px) {
+  .postage span {gap:2px;letter-spacing:-.3px}
+  .postage b {padding-right:2px;font-size:10px}
 }

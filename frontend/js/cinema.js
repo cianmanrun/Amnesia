@@ -4,6 +4,7 @@
   const list = box.querySelector('select');
   const warning = box.querySelector('.mv-warning');
   const error = box.querySelector('.mv-error');
+  const stamps = document.querySelectorAll('.claudia-stamps [data-film]');
   const music = document.querySelector('#xk-music');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const native = film.canPlayType('application/vnd.apple.mpegurl');
@@ -47,6 +48,10 @@
     list.selectedIndex = (index + n) % n;
     const entry = list.selectedOptions[0];
     const slug = entry.value;
+    stamps.forEach(stamp => {
+      if (stamp.dataset.film === slug) stamp.setAttribute('aria-current', 'true');
+      else stamp.removeAttribute('aria-current');
+    });
     error.hidden = true;
     warning.hidden = !entry.dataset.warning;
     warning.textContent = warning.hidden ? '' : 'Photosensitivity · ' + entry.dataset.warning;
@@ -98,6 +103,16 @@
   document.addEventListener('fullscreenchange', syncVisibility);
   box.querySelector('.mv-prev').onclick = () => select(list.selectedIndex - 1);
   box.querySelector('.mv-next').onclick = () => select(list.selectedIndex + 1);
+  stamps.forEach(stamp => stamp.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const index = Array.from(list.options).findIndex(option => option.value === stamp.dataset.film);
+    if (index < 0) return;
+    event.preventDefault();
+    box.scrollIntoView({ block: 'center', behavior: 'instant' });
+    film.focus({ preventScroll: true });
+    if (index === list.selectedIndex && revision && error.hidden) play();
+    else select(index);
+  }));
   list.onchange = () => select(list.selectedIndex);
   error.querySelector('button').onclick = () => select(list.selectedIndex);
   film.addEventListener('ended', () => select(list.selectedIndex + 1));
