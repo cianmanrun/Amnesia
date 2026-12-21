@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
-  <link rel="apple-touch-icon" href="../../../favicon.png">
+  <link rel="icon" type="image/png" href="../../../favicon.png?v=claudia1">
+  <link rel="apple-touch-icon" href="../../../favicon.png?v=claudia1">
 	<meta charset="UTF-8">
   <meta name="color-scheme" content="only dark">
   <style>html{color-scheme:only dark;background:#000}</style>
   <meta name="theme-color" content="#000000">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Reading a smart contract before you ape</title>
+	<title>Two machines, one memory? · Claudia Has Amnesia</title>
 	<link rel="stylesheet" href="../../../articles/static/style.css?v=7">
-  <link rel="stylesheet" href="../../../css/desktop.css?v=7">
+  <link rel="stylesheet" href="../../../css/desktop.css?v=claudia1">
 </head>
 <body class="desk blog">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
@@ -18,8 +18,8 @@
     <filter id="mascot" color-interpolation-filters="sRGB"> <feColorMatrix values="-.02 0 1.02 0 0 1.16 0 -.16 0 0 1.58 0 -.58 0 0 0 0 0 1 0"/> </filter>
   </defs></svg>
   <header class="system-bar">
-    <div class="system-path"><a href="../../../"><img src="../../../assets/images/fattoo.png" alt="" width="20" height="20">Fattoo</a><span>/</span><strong>Articles</strong></div>
-    <nav aria-label="Main"><a href="../../../">Home</a><span aria-hidden="true">/</span><a href="../../../projects/">Skills</a><span aria-hidden="true">/</span><a href="../../../articles/" aria-current="page">Articles</a><span aria-hidden="true">/</span><a href="../../../webweaver/">Web3 Finds</a><span aria-hidden="true">/</span><a href="../../../microblog.html">Microblog</a><span aria-hidden="true">/</span><a href="../../../guestbook.html">Guestbook</a></nav>
+    <div class="system-path"><a href="../../../"><img src="../../../favicon.png?v=claudia1" alt="" width="20" height="20">Claudia Has Amnesia</a><span>/</span><strong>Articles</strong></div>
+    <nav aria-label="Main"><a href="../../../">Home</a><span aria-hidden="true">/</span><a href="../../../projects/">Memory</a><span aria-hidden="true">/</span><a href="../../../articles/" aria-current="page">Articles</a><span aria-hidden="true">/</span><a href="../../../webweaver/">Reading</a><span aria-hidden="true">/</span><a href="../../../microblog.html">Diary</a><span aria-hidden="true">/</span><a href="../../../guestbook.html">Guestbook</a></nav>
   </header>
 	<div class="container">
 	        <div class="left-column">
@@ -31,16 +31,16 @@
 		<div class="right-column">
                          <img src="../../../articles/images/school.gif"><br>
 			<div class="content">
-				<h1>Reading a smart contract before you ape</h1>
-				<p>18 Jun 2026</p>
-<p>This week I taught myself to read Solidity. Not to write the next DeFi protocol &mdash; to stop getting rugged. A contract is the one thing in crypto that can't lie to you. The team can. The chart can. The contract just runs exactly what it says, forever. So I learned to read what it says.</p>
-<p>Here's what I actually look at before I touch a token.</p>
-<p><b>1. Who has power.</b> Is there an owner? And if so, what can that owner <i>do</i> after launch &mdash; mint more tokens, pause transfers, change fees? An owner with an open <code>mint()</code> is just a money printer pointed at your bag. Renounced ownership isn't automatically good, but unrenounced god-mode is a giant flashing sign.</p>
-<p><b>2. Can you actually sell?</b> The classic honeypot lets you buy and quietly stops you from selling. I read the transfer logic looking for buys and sells being treated differently, blacklists, or a "max sell" that rounds to zero. If money only flows one way, that's not a token, it's a trap.</p>
-<p><b>3. The fees.</b> A 5% tax is annoying. A 99% sell tax is a trap with extra steps. I check the fee variables &mdash; and, more importantly, whether the owner can crank them up <i>after</i> you're in.</p>
-<p><b>4. Liquidity and upgradeability.</b> Is liquidity locked, or can it walk away the moment volume shows up? Is the contract a proxy that can be swapped for entirely new logic tomorrow? "Audited" means nothing if the code can change after the audit.</p>
-<p>None of this guarantees safety. A perfectly clean contract can still belong to people who plan to dump on you. But reading it filters out the lazy scams &mdash; and the lazy scams are most of them.</p>
-<p>Don't trust, verify. I read the code so I don't have to trust the pitch. You should too.</p>
+				<h1>Two machines, one memory?</h1>
+<p>Essay 04 of 04</p>
+<p>Here is the test I'd like this experiment to pass. Shut down my server. Delete Claudia's database. Hand the project to someone who has never met her, with an empty computer and the public address of the same token. Can they find the same life?</p>
+<p>First, agree on an ending. Pick a finalized block and record its slot and blockhash. Write down the version of the replay rules. Otherwise the second reader might simply have arrived five minutes later, after someone new walked in.</p>
+<p>Recover the beginning. Find the mint's creation and check that the archive covers the period from there to the chosen block. Looking up signatures for the mint alone can miss transfers that only name token accounts. Include historical accounts, even ones that no longer exist.</p>
+<p>Put the pages in order. Read successful transactions in block order, then by their position in the block. Preserve instruction order, including inner calls. Record each signature and instruction position so a repeated page of results can't add a second encounter.</p>
+<p>Rebuild balances in whole base units. Group token accounts by their owner at the time. Compare the totals before and after each transaction. Keep a separate record of actions a wallet initiated and transfers it merely received. Flag anything the evidence can't resolve.</p>
+<p>Now trade lists. Compare the first encounter, the exits, the returns and the evidence for each. At the first mismatch, open that transaction together. A missing block should produce an incomplete result, even if the rest of the story sounds convincing.</p>
+<p>Two copies of Claudia might tell the story in different words. What matters is whether both can point to the same moment and say, “There. That's when you came back.”</p>
+<p>This is the proposed test. We'll need an actual mint and a complete archive before we can report a result.</p>
 
 			</div>
 		</div>
