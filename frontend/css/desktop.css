@@ -568,3 +568,29 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
 @media(prefers-reduced-motion:reduce) {
   .claudia-films .film-reel[aria-hidden] {display:none}
 }
+
+/* Claudia's films, in the same recessed frame as the desktop player. */
+.memory-cinema {background:var(--chrome);padding:4px;box-shadow:var(--raised);margin:3px 0}
+.mv-screen {position:relative;background:#000;border:1px solid var(--edge);box-shadow:var(--inset)}
+.mv-screen video {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.mv-deck {display:flex;align-items:center;gap:4px;padding-top:5px}
+.mv-deck select,.memory-cinema button {
+  cursor:pointer;height:29px;border:0;border-radius:0;font:12px var(--ui);color:var(--ink)
+}
+.memory-cinema button {background:var(--bar);box-shadow:var(--raised);padding:0 10px}
+.mv-deck button {display:grid;place-items:center;flex:none}
+.mv-deck svg {width:14px;height:14px;fill:currentColor}
+.memory-cinema button:hover {color:var(--accent)}
+.memory-cinema button:active {box-shadow:var(--inset)}
+.mv-deck select {flex:1;min-width:0;width:0;background:var(--field);box-shadow:var(--inset);padding:0 5px}
+.mv-count {font:bold 13px var(--mono);color:var(--accent);margin:0 5px;white-space:nowrap}
+.desk .mv-credit {font:12px var(--ui);margin:0 6px;color:var(--ink);text-decoration:underline}
+.desk .mv-credit:hover {color:var(--accent)}
+.memory-cinema .mv-warning {margin:0;padding:5px 3px 0;font:12px var(--ui);color:#ffb495}
+.mv-error:not([hidden]) {display:flex;position:absolute;inset:0;background:#111;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;align-content:center;font:13px var(--ui)}
+@container (max-width:440px) {
+  .mv-deck {display:grid;grid-template-columns:auto auto 1fr auto;row-gap:6px}
+  .mv-deck select {grid-column:1/-1;grid-row:1;width:100%}
+  .mv-deck button,.mv-deck select {height:33px}
+  .mv-deck button {padding:0 13px}
+}

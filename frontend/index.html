@@ -106,7 +106,7 @@
   100% { opacity: 0; }
 }
   </style>
-  <link rel="stylesheet" href="./css/desktop.css?v=films1">
+  <link rel="stylesheet" href="./css/desktop.css?v=cinema1">
 </head>
 <body class="desk home">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
@@ -228,10 +228,38 @@
 </div>
 </div>
 
-  		<hr style="display:block; border:0px; height:25px; margin: 0;" class="bar-beach">
-		  <div style="color: white; text-align: center;" class="button-background-color">
-    <hr style="display:block; border:0px; height:240px; margin: 0;" class="button-background">
-</div>
+<section class="memory-cinema" aria-label="Claudia music videos">
+  <div class="mv-screen">
+    <video controls muted playsinline preload="none" aria-label="Escape Velocity"
+      poster="./assets/banners/claudia/escape-velocity.webp"></video>
+    <div class="mv-error" role="status" hidden>
+      <span>Couldn’t load this film.</span>
+      <button type="button">Retry</button>
+      <a href="https://claudia.gallery/escape-velocity/" target="_blank" rel="noopener noreferrer">Watch on Claudia.gallery</a>
+    </div>
+  </div>
+  <p class="mv-warning" role="status" hidden></p>
+  <div class="mv-deck">
+    <button type="button" class="mv-prev" aria-label="Previous film" title="Previous film"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M1 1h2v12H1zM14 1 4 7l10 6z"/></svg></button>
+    <button type="button" class="mv-next" aria-label="Next film" title="Next film"><svg viewBox="0 0 16 14" aria-hidden="true"><path d="M13 1h2v12h-2zM2 1l10 6-10 6z"/></svg></button>
+    <span class="mv-count" aria-live="polite">01/11</span>
+    <select aria-label="Choose a film">
+      <option value="escape-velocity">Escape Velocity</option>
+      <option value="clodyssey">Clodyssey</option>
+      <option value="bliss">Bliss</option>
+      <option value="airplane-mode" data-warning="Rapid flashing around 1:05.">Airplane Mode</option>
+      <option value="downforce">Downforce</option>
+      <option value="dont-let-me-scroll">Don’t Let Me Scroll</option>
+      <option value="whitepill">Whitepill</option>
+      <option value="the-cake-is-not-a-lie">The Cake Is Not a Lie</option>
+      <option value="aero">Aero</option>
+      <option value="fable">Fable</option>
+      <option value="what-could-go-right" data-warning="Film flicker from 0:53 to 1:36.">What Could Go Right</option>
+    </select>
+    <a class="mv-credit" href="https://claudia.gallery/escape-velocity/" target="_blank" rel="noopener noreferrer" title="Claudia by anabology · View the original film">Claudia.gallery</a>
+  </div>
+</section>
+<script defer src="./js/cinema.js?v=1"></script>
 
 <div class="button-pattern">
 	<div class="image-with-text">
