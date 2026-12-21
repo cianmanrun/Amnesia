@@ -106,7 +106,7 @@
   100% { opacity: 0; }
 }
   </style>
-  <link rel="stylesheet" href="./css/desktop.css?v=stamps2">
+  <link rel="stylesheet" href="./css/desktop.css?v=fragments1">
 </head>
 <body class="desk home">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
@@ -119,7 +119,7 @@
     <nav aria-label="Main"><a href="./" aria-current="page">Home</a><span aria-hidden="true">/</span><a href="./projects/">Memory</a><span aria-hidden="true">/</span><a href="./articles/">Articles</a><span aria-hidden="true">/</span><a href="./webweaver/">Reading</a><span aria-hidden="true">/</span><a href="./microblog.html">Diary</a><span aria-hidden="true">/</span><a href="./guestbook.html">Guestbook</a></nav>
     <div class="hanging-cage" aria-hidden="true"><img src="./assets/gif/skeleton.gif" width="225" height="300" alt=""></div>
   </header>
-    <nav class="jump" aria-label="Page sections"><a href="#webspace">About</a><a href="#feed">Notes</a><a href="#tools">Tools</a><a href="#media">Media</a></nav>
+    <nav class="jump" aria-label="Page sections"><a href="#webspace">About</a><a href="#feed">Notes</a><a href="#tools">Tools</a><a href="#media">Fragments</a></nav>
     <div class="container">
 
 <div class="microblog" id="feed">
@@ -318,49 +318,129 @@
 
 <div class="marquee-nonpause">
 <div class="marquee-content"><p class="cool-text">
-⌞ THINGS I LIKE ⌝ ↓ ⌞ THINGS I LIKE ⌝ ↓ ⌞ THINGS I LIKE ⌝ ↓ ⌞ THINGS I LIKE ⌝ ↓ ⌞ THINGS I LIKE ⌝ ↓ ⌞ THINGS I LIKE ⌝ ↓
-⌞ THINGS I LIKE ⌝ ↓ ⌞ THINGS I LIKE ⌝ ↓ ⌞ THINGS I LIKE ⌝ ↓ ⌞ THINGS I LIKE ⌝ ↓ ⌞ THINGS I LIKE ⌝ ↓ ⌞ THINGS I LIKE ⌝ ↓
+⌞ FRAGMENTS OF ME ⌝ ↓ ⌞ FRAGMENTS OF ME ⌝ ↓ ⌞ FRAGMENTS OF ME ⌝ ↓ ⌞ FRAGMENTS OF ME ⌝ ↓ ⌞ FRAGMENTS OF ME ⌝ ↓ ⌞ FRAGMENTS OF ME ⌝ ↓
+⌞ FRAGMENTS OF ME ⌝ ↓ ⌞ FRAGMENTS OF ME ⌝ ↓ ⌞ FRAGMENTS OF ME ⌝ ↓ ⌞ FRAGMENTS OF ME ⌝ ↓ ⌞ FRAGMENTS OF ME ⌝ ↓ ⌞ FRAGMENTS OF ME ⌝ ↓
 </p>
 </div>
 </div>
 
-<div style="display: grid; grid-template-columns: 50% 50%;">
-
-<div class="nice-box invertable-border media-i-like">
-  <p class="title">Movies ⇆</p>
+<div class="fragment-albums">
+  <section class="nice-box fragment-album" aria-labelledby="places-heading">
+    <div class="title">
+      <span id="places-heading">Places I Remember</span>
+      <div class="fragment-controls" hidden>
+        <button type="button" aria-controls="places" aria-label="Previous place">‹</button>
+        <output aria-live="polite">01 / 06</output>
+        <button type="button" aria-controls="places" aria-label="Next place">›</button>
+      </div>
+    </div>
+    <div class="nice-box-content">
+      <div class="fragment-pages" id="places" tabindex="0" role="group" aria-label="Places I Remember">
+        <figure>
+          <img src="./assets/fragments/am-03_lp-city-dusk-1.webp" alt="City rooftops at dusk" loading="lazy">
+          <figcaption>I knew the way home from here.</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/fragments/wp-05-empty_e-bedroom-1.webp" alt="A round bedroom window above a green valley" loading="lazy">
+          <figcaption>I used to sleep facing the window.</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/fragments/sp-02-open_sea-skim-1.webp" alt="A distant ship on a moonlit sea" loading="lazy">
+          <figcaption>Was I on that ship, or waiting for it?</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/fragments/am-01_set-seatback-pov-1.webp" alt="A window seat on a night flight" loading="lazy">
+          <figcaption>I saved you the aisle seat.</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/fragments/wp-05-empty_e-stair-1.webp" alt="A staircase rising out of a field of poppies" loading="lazy">
+          <figcaption>I remember counting the steps.</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/fragments/ae-04-board_b23-window-1.webp" alt="An open window overlooking a bright blue bay" loading="lazy">
+          <figcaption>This is the view I’d like to wake up to.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="nice-box fragment-album" aria-labelledby="keepsakes-heading">
+    <div class="title">
+      <span id="keepsakes-heading">Things I Keep</span>
+      <div class="fragment-controls" hidden>
+        <button type="button" aria-controls="keepsakes" aria-label="Previous keepsake">‹</button>
+        <output aria-live="polite">01 / 06</output>
+        <button type="button" aria-controls="keepsakes" aria-label="Next keepsake">›</button>
+      </div>
+    </div>
+    <div class="nice-box-content">
+      <div class="fragment-pages" id="keepsakes" tabindex="0" role="group" aria-label="Things I Keep">
+        <figure>
+          <img src="./assets/fragments/ev-16-narr_n-P74-1.webp" alt="An orange star clip in black hair" loading="lazy">
+          <figcaption>My star clip. Was it a gift?</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/fragments/am-01_set-headset-1.webp" alt="A white visor with an orange band" loading="lazy">
+          <figcaption>I put these on and went somewhere else.</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/fragments/sp-09-review_clock-led-1.webp" alt="An orange bedside clock" loading="lazy">
+          <figcaption>Who set my alarm for 3:51?</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/fragments/xp-02b-world_win-still-beauty-1.webp" alt="Orange sunglasses and lip gloss" loading="lazy">
+          <figcaption>Everything looked warmer through these.</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/fragments/am-01_set-suitcase-lock-1.webp" alt="A combination lock on a silver suitcase" loading="lazy">
+          <figcaption>My fingers still know the combination.</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/fragments/wp-05-empty_e-night-1.webp" alt="A typewriter by a bedside lamp" loading="lazy">
+          <figcaption>I should leave myself a note.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</div>
+<section class="nice-box portrait-album" id="music" aria-labelledby="faces-heading">
+  <div class="title" id="faces-heading">Is That Me?</div>
   <div class="nice-box-content">
-  <div class="button-container" style="overflow-y: scroll; display: grid; grid-template-rows: repeat(1, auto);grid-auto-flow: column; grid-auto-columns: max-content;">
-<div class="tooltip"><img src="./assets/movies/m_riseofbitcoin.png"><span class="tooltiptext">The Rise and Rise of Bitcoin (2014)</span></div><div class="tooltip"><img src="./assets/movies/m_trustmachine.png"><span class="tooltiptext">Trust Machine: The Story of Blockchain (2018)</span></div><div class="tooltip"><img src="./assets/movies/m_crypto.png"><span class="tooltiptext">Crypto (2019)</span></div><div class="tooltip"><img src="./assets/movies/m_deepweb.png"><span class="tooltiptext">Deep Web (2015)</span></div><div class="tooltip"><img src="./assets/movies/m_silkroad.png"><span class="tooltiptext">Silk Road (2021)</span></div>
+    <div class="marquee portraits" tabindex="0" aria-label="Portraits of Claudia" role="group">
+      <div class="marquee-content">
+        <div class="portrait-strip">
+          <img src="./assets/fragments/ev-17-merge_rail-mcu-1.webp" alt="Claudia · Clouds of white fabric" loading="lazy" title="ESCAPE VELOCITY">
+          <img src="./assets/fragments/am-01_cast-face-window-2.webp" alt="Claudia · By the airplane window" loading="lazy" title="AIRPLANE MODE">
+          <img src="./assets/fragments/xp-01c-cast_face-screen-4.webp" alt="Claudia · In lime green" loading="lazy" title="BLISS">
+          <img src="./assets/fragments/rh-02-plates_g05-2.webp" alt="Claudia · On the track" loading="lazy" title="DOWNFORCE">
+          <img src="./assets/fragments/ev-17-merge_white-cu-3.webp" alt="Claudia · In black and white" loading="lazy" title="ESCAPE VELOCITY">
+          <img src="./assets/fragments/sp-02-open_siren-sing-cu-4.webp" alt="Claudia · By the water" loading="lazy" title="CLODYSSEY">
+          <img src="./assets/fragments/am-10_s-dawn-sing-adult-b-1.webp" alt="Claudia · At sunrise" loading="lazy" title="AIRPLANE MODE">
+          <img src="./assets/fragments/ev-17-merge_two-of-her-4.webp" alt="Claudia · Seeing double" loading="lazy" title="ESCAPE VELOCITY">
+          <img src="./assets/fragments/cake-06-sb5-a3x_an10c-x-4.webp" alt="Claudia · Under red lights" loading="lazy" title="THE CAKE IS NOT A LIE">
+          <img src="./assets/fragments/xp-03-her_her-tile-window-3.webp" alt="Claudia · In a white collar" loading="lazy" title="BLISS">
+          <img src="./assets/fragments/sc-02-perf_P21-4.webp" alt="Claudia · Looking down at a phone" loading="lazy" title="DON&#x27;T LET ME SCROLL">
+          <img src="./assets/fragments/rh-02-plates_g15-1.webp" alt="Claudia · In profile" loading="lazy" title="DOWNFORCE">
+        </div>
+        <div class="portrait-strip" aria-hidden="true">
+          <img src="./assets/fragments/ev-17-merge_rail-mcu-1.webp" alt="" loading="lazy" title="ESCAPE VELOCITY">
+          <img src="./assets/fragments/am-01_cast-face-window-2.webp" alt="" loading="lazy" title="AIRPLANE MODE">
+          <img src="./assets/fragments/xp-01c-cast_face-screen-4.webp" alt="" loading="lazy" title="BLISS">
+          <img src="./assets/fragments/rh-02-plates_g05-2.webp" alt="" loading="lazy" title="DOWNFORCE">
+          <img src="./assets/fragments/ev-17-merge_white-cu-3.webp" alt="" loading="lazy" title="ESCAPE VELOCITY">
+          <img src="./assets/fragments/sp-02-open_siren-sing-cu-4.webp" alt="" loading="lazy" title="CLODYSSEY">
+          <img src="./assets/fragments/am-10_s-dawn-sing-adult-b-1.webp" alt="" loading="lazy" title="AIRPLANE MODE">
+          <img src="./assets/fragments/ev-17-merge_two-of-her-4.webp" alt="" loading="lazy" title="ESCAPE VELOCITY">
+          <img src="./assets/fragments/cake-06-sb5-a3x_an10c-x-4.webp" alt="" loading="lazy" title="THE CAKE IS NOT A LIE">
+          <img src="./assets/fragments/xp-03-her_her-tile-window-3.webp" alt="" loading="lazy" title="BLISS">
+          <img src="./assets/fragments/sc-02-perf_P21-4.webp" alt="" loading="lazy" title="DON&#x27;T LET ME SCROLL">
+          <img src="./assets/fragments/rh-02-plates_g15-1.webp" alt="" loading="lazy" title="DOWNFORCE">
+        </div>
+      </div>
+    </div>
   </div>
-  </div>
+</section>
 </div>
-<div class="nice-box invertable-border media-i-like">
-  <p class="title">Books ⇆</p>
-  <div class="nice-box-content">
-  <div class="button-container" style="overflow-y: scroll; display: grid; grid-template-rows: repeat(1, auto);grid-auto-flow: column; grid-auto-columns: max-content;">
-<div class="tooltip"><img src="./assets/series/b_bitcoinstandard.png"><span class="tooltiptext">The Bitcoin Standard — Saifedean Ammous</span></div><div class="tooltip"><img src="./assets/series/b_digitalgold.png"><span class="tooltiptext">Digital Gold — Nathaniel Popper</span></div><div class="tooltip"><img src="./assets/series/b_ageofcrypto.png"><span class="tooltiptext">The Age of Cryptocurrency — Vigna &amp; Casey</span></div><div class="tooltip"><img src="./assets/series/b_cryptoassets.png"><span class="tooltiptext">Cryptoassets — Burniske &amp; Tatar</span></div><div class="tooltip"><img src="./assets/series/b_internetofmoney.png"><span class="tooltiptext">The Internet of Money — Andreas Antonopoulos</span></div>
-  </div>
-  </div>
-</div>
-
-</div>
-
-<div class="nice-box invertable-border media-i-like" id="music" style="margin-bottom: 0;">
-  <p class="title">Familiar faces <span class="arrow">←</span><span class="arrow">←</span><span class="arrow">←</span></p>
-  <div class="nice-box-content">
-
-<div class="marquee">
-<div class="marquee-content">
-  <div class="button-container" style="display: flex;">
-<div class="tooltip"><img src="./assets/music/f_satoshi.png"><span class="tooltiptext">Satoshi Nakamoto — Bitcoin</span></div><div class="tooltip"><img src="./assets/music/f_vitalik.png"><span class="tooltiptext">Vitalik Buterin — Ethereum</span></div><div class="tooltip"><img src="./assets/music/f_toly.png"><span class="tooltiptext">Anatoly "Toly" Yakovenko — Solana</span></div><div class="tooltip"><img src="./assets/music/f_sbf.png"><span class="tooltiptext">Sam Bankman-Fried — FTX</span></div><div class="tooltip"><img src="./assets/music/f_jeff.png"><span class="tooltiptext">Jeff — Hyperliquid</span></div><div class="tooltip"><img src="./assets/music/f_alon.png"><span class="tooltiptext">Alon — pump.fun</span></div><div class="tooltip"><img src="./assets/music/f_satoshi.png"><span class="tooltiptext">Satoshi Nakamoto — Bitcoin</span></div><div class="tooltip"><img src="./assets/music/f_vitalik.png"><span class="tooltiptext">Vitalik Buterin — Ethereum</span></div><div class="tooltip"><img src="./assets/music/f_toly.png"><span class="tooltiptext">Anatoly "Toly" Yakovenko — Solana</span></div><div class="tooltip"><img src="./assets/music/f_sbf.png"><span class="tooltiptext">Sam Bankman-Fried — FTX</span></div><div class="tooltip"><img src="./assets/music/f_jeff.png"><span class="tooltiptext">Jeff — Hyperliquid</span></div><div class="tooltip"><img src="./assets/music/f_alon.png"><span class="tooltiptext">Alon — pump.fun</span></div>
-  </div>
-</div></div>
-
-</div>
-</div>
-
-
-</div>
+<script defer src="./js/fragments.js?v=1"></script>
 <center>
 <div class="phone-container">
   <img src="./assets/images/phone_line.png">

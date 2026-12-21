@@ -268,7 +268,6 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
   .desk.blog .left-column a img {max-width:16px}
   .desk.blog .right-column>img {height:auto}
   .desk .phone-window {width:94%}
-  .desk.home .media-i-like .button-container {max-width:100%;overflow:auto}
 }
 @media(max-width:590px){
   .desk.home .content-wrapper>.content {padding:10px}
@@ -282,7 +281,6 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
   .desk.home .cool-pattern .nice-box .title+.nice-box-content {padding:8px 4px}
   .desk.home .cool-pattern .icon-container:not(:has(>a:nth-child(3))) {display:flex;gap:15px;justify-content:center}
   .desk.home .cool-pattern>div[style*="display: flex"] {flex-direction:column}
-  .desk.home #media>div[style*="display: grid"] {display:block!important}
   .desk.home .nice-box-content img {max-width:100%;height:auto}
   .desk.home .phone-container {zoom:.63}
   .desk.home .phone-container>img {max-width:none}
@@ -317,7 +315,6 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
 .desk.home .icon-container .tooltiptext {right:0;max-width:140px;white-space:normal}
 .desk.home .phone-container {zoom:1}
 .desk.home .phone-container>img {max-width:none}
-.desk.home .media-i-like .button-container {max-width:100%;overflow:auto}
 /* The two figures stay upright while the disc turns in its own tilted plane. */
 .desk.home .record-stage {
   /* Keep the rotating image's transparent corners out of the sidebar scroll area. */
@@ -625,4 +622,40 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
 @container (max-width:330px) {
   .postage span {gap:2px;letter-spacing:-.3px}
   .postage b {padding-right:2px;font-size:10px}
+}
+
+/* Claudia's two albums and a double strip of portraits. */
+#media .cool-text {margin:0;letter-spacing:.045em}
+#media .marquee-nonpause:hover .marquee-content {animation-play-state:paused}
+.fragment-albums {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0}
+.desk.home #media .nice-box {margin:0}
+.desk.home #media .fragment-album .title {display:flex;align-items:center;justify-content:space-between;gap:3px;padding:4px 5px 4px 8px}
+.fragment-controls:not([hidden]) {display:flex;gap:5px;align-items:center;flex-shrink:0}
+.fragment-controls output {color:var(--muted);font:11px/1 var(--mono);white-space:nowrap}
+.fragment-controls button {
+  padding:0 0 2px;width:26px;height:24px;font:18px/1 var(--ui);color:var(--ink);
+  box-shadow:var(--raised);border:0;border-radius:0;cursor:pointer;background:var(--line)
+}
+.fragment-controls button:hover {color:#ffb495;background:var(--select)}
+.fragment-controls button:active {box-shadow:var(--inset)}
+.fragment-pages {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.fragment-album:has(.fragment-controls:not([hidden])) .fragment-pages {scrollbar-width:none}
+.fragment-pages figure {flex:none;width:100%;margin:0;scroll-snap-align:start;background:#110f0e}
+.fragment-pages img {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.fragment-pages figcaption {
+  padding:6px 8px;font:12px/16px var(--ui);color:var(--ink);text-align:left;
+  border-top:1px solid var(--line);text-wrap:pretty
+}
+.portraits .marquee-content,.portrait-strip {display:flex;width:max-content}
+.portraits .marquee-content {animation-duration:56s}
+.portrait-strip img {display:block;width:clamp(82px,14cqi,107px);height:auto;aspect-ratio:1;object-fit:cover;margin-right:5px}
+.portraits:focus-visible {overflow-x:auto}
+.portraits:focus-visible .marquee-content {animation:none}
+.portraits:focus-visible .portrait-strip[aria-hidden] {display:none}
+@container (max-width:540px) {
+  .fragment-albums {grid-template-columns:minmax(0,1fr)}
+  .fragment-controls button {width:34px;height:30px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .portraits .portrait-strip[aria-hidden] {display:none}
 }
