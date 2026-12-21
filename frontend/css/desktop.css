@@ -590,7 +590,7 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.65cqi,14px);
   background:#141311;padding:clamp(9px,2cqi,15px);box-shadow:var(--inset);margin:5px 0 7px
 }
-.desk.home .claudia-stamps a.postage {
+.desk.home .claudia-stamps .postage {
   --stock:#f4e5cb;--hole:radial-gradient(circle at center,transparent 1.65px,#000 1.95px);
   display:block;position:relative;min-width:0;padding:7px 7px 5px;
   background:var(--stock);color:#2b201a;text-decoration:none;
@@ -612,8 +612,7 @@ body.desk.screen #call:active {box-shadow:var(--inset)}
   text-align:center;font:bold 8px/9px var(--mono);color:#381d13;
   border-radius:50%;border:3px double;transform:rotate(-21deg);background:#f3e3c977;opacity:.85
 }
-.desk.home .claudia-stamps a.postage:is(:hover,:focus-visible) {--stock:#ffe1ad;transform:translateY(-2px);outline:none}
-.desk.home .claudia-stamps a.postage[aria-current] {--stock:#f39972}
+.desk.home .claudia-stamps .postage[aria-current] {--stock:#f39972}
 .postage[aria-current] b {color:#421c0d}
 @container (max-width:600px) {
   .claudia-stamps {grid-template-columns:repeat(3,minmax(0,1fr))}

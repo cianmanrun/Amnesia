@@ -103,16 +103,6 @@
   document.addEventListener('fullscreenchange', syncVisibility);
   box.querySelector('.mv-prev').onclick = () => select(list.selectedIndex - 1);
   box.querySelector('.mv-next').onclick = () => select(list.selectedIndex + 1);
-  stamps.forEach(stamp => stamp.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const index = Array.from(list.options).findIndex(option => option.value === stamp.dataset.film);
-    if (index < 0) return;
-    event.preventDefault();
-    box.scrollIntoView({ block: 'center', behavior: 'instant' });
-    film.focus({ preventScroll: true });
-    if (index === list.selectedIndex && revision && error.hidden) play();
-    else select(index);
-  }));
   list.onchange = () => select(list.selectedIndex);
   error.querySelector('button').onclick = () => select(list.selectedIndex);
   film.addEventListener('ended', () => select(list.selectedIndex + 1));
