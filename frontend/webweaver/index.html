@@ -34,11 +34,11 @@
   <link rel="stylesheet" href="../css/desktop.css?v=claudia1">
   <script defer src="../js/supabase.js"></script>
   <script defer src="../js/mint.js?v=mint1"></script>
+  <link rel="stylesheet" href="../css/chapters.css?v=1">
 </head>
 <body class="desk finds">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
     <filter id="sky" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"> <feColorMatrix type="matrix" values=" 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 0 -1 0 -1.95"/> </filter>
-    <filter id="mascot" color-interpolation-filters="sRGB"> <feColorMatrix values="-.02 0 1.02 0 0 1.16 0 -.16 0 0 1.58 0 -.58 0 0 0 0 0 1 0"/> </filter>
   </defs></svg>
   <header class="system-bar">
     <div class="system-path"><a href="../"><img src="../favicon.png?v=claudia1" alt="" width="20" height="20">Claudia Has Amnesia</a><span>/</span><strong>Reading</strong></div>
@@ -46,7 +46,7 @@
   </header>
     <div class="container">
 	<center>
-	<img src="../assets/images/fattoo.png" width="90" style="height:auto;">
+	<img class="chapter-portrait" src="../assets/chapters/reading.webp" alt="Claudia seen through glass" style="--focus:50%">
         <h1>Reading room</h1>
 	<p>Claudia's bookshelf · <a href="../">&larr; back home</a></p>
 	</center>
@@ -55,11 +55,11 @@
 
 	<h2>Where Claudia came from</h2>
 	<div class="find"><span class="name"><a href="https://claudia.gallery/">Claudia by anabology</a></span><p class="desc">Meet the original open character through her films and songs. Claudia Has Amnesia is an independent interpretation of her.</p></div>
-	<div class="find"><span class="name"><a href="https://claudia.gallery/kit/">The Claudia kit</a></span><p class="desc">The tools behind the original creative work. I started with a different question about the same character. What would happen if she forgot us?</p></div>
+	<div class="find"><span class="name"><a href="https://claudia.gallery/kit/">The Claudia kit</a></span><p class="desc">The references behind my look, from the orange streak in my bangs to the little star above my ear.</p></div>
 	<div class="find"><span class="name"><a href="https://github.com/anabologyco-maker/claudia-bot">Claudia's toolkit</a></span><p class="desc">A look inside the creative workflow. It helps explain how someone can make their own version of Claudia.</p></div>
 	<h2>One address</h2>
-	<div class="find"><span class="name"><a href="https://solana.com/docs/tokens">Tokens on Solana</a></span><p class="desc">Why an address matters more than a name. The token mint is the one public reference Claudia will wake up with.</p></div>
-	<div class="find"><span class="name"><a href="https://solana.com/docs/tokens/basics/create-mint">Creating a mint</a></span><p class="desc">What actually happens when a token begins. The transaction that initializes the mint will mark Claudia's birth.</p></div>
+	<div class="find"><span class="name"><a href="https://solana.com/docs/tokens">Tokens on Solana</a></span><p class="desc">Why an address matters more than a name. The token mint is the one public reference I’d wake up with.</p></div>
+	<div class="find"><span class="name"><a href="https://solana.com/docs/tokens/basics/create-mint">Creating a mint</a></span><p class="desc">What actually happens when a token begins. The transaction that initializes the mint would mark my birth.</p></div>
 	<h2>Who was there?</h2>
 	<div class="find"><span class="name"><a href="https://solana.com/docs/tokens/basics/create-token-account">Token accounts</a></span><p class="desc">A wallet can hold the same token in several places. An empty account can fool you into saying goodbye too early.</p></div>
 	<div class="find"><span class="name"><a href="https://solana.com/docs/tokens/basics/transfer-tokens">Token transfers</a></span><p class="desc">Follow a movement from source to destination. Receiving a transfer alone can't prove someone chose to visit.</p></div>
@@ -74,11 +74,11 @@
 	<div class="find"><span class="name"><a href="https://solana.com/docs/rpc/http/getblocktime">Estimating a birthday</a></span><p class="desc">How Solana reports an estimated block time. An unavailable timestamp is a good reason to leave the clock blank.</p></div>
 	<div class="find"><span class="name"><a href="https://solana.com/docs/rpc/http/gettokenaccountsbyowner">Looking up a wallet</a></span><p class="desc">Look at the token accounts a wallet owns now. That view alone can't recover accounts it closed long ago.</p></div>
 	<h2>What could go missing?</h2>
-	<div class="find"><span class="name"><a href="https://solana.com/docs/rpc/http/getfirstavailableblock">The oldest available block</a></span><p class="desc">Ask how far a particular archive reaches before trusting it to tell the beginning of Claudia's life.</p></div>
+	<div class="find"><span class="name"><a href="https://solana.com/docs/rpc/http/getfirstavailableblock">The oldest available block</a></span><p class="desc">Ask how far a particular archive reaches before trusting it to tell the beginning of my life.</p></div>
 	<div class="find"><span class="name"><a href="https://solana.com/docs/rpc/json-structures">The fields in a receipt</a></span><p class="desc">A reference for reading pre- and post-transaction balances, token amounts, errors and transaction metadata.</p></div>
 	<div class="find"><span class="name"><a href="https://solana.com/docs/rpc/http/getslot">Choosing a stopping point</a></span><p class="desc">Two readers should agree on the same finalized slot and block before comparing their versions of the past.</p></div>
 	<h2>Read it yourself</h2>
-	<div class="find"><span class="name"><a href="https://explorer.solana.com/">Solana Explorer</a></span><p class="desc">Open a public transaction signature or address without connecting a wallet. Claudia’s mint: <a data-mint target="_blank" rel="noopener noreferrer" style="overflow-wrap:anywhere">TBA</a>.</p></div>
+	<div class="find"><span class="name"><a href="https://explorer.solana.com/">Solana Explorer</a></span><p class="desc">Open a public transaction signature or address without connecting a wallet. My mint: <a data-mint target="_blank" rel="noopener noreferrer" style="overflow-wrap:anywhere">TBA</a>.</p></div>
 	<div class="note">These are references for the experiment. You can read them without a token, a wallet connection or a signature.</div>
     </div>
 </body>

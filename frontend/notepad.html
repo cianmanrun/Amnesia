@@ -25,17 +25,6 @@ details > summary {
   list-style-type: none;
 }
 
-details > summary::before {
-  content: url("./assets/images/faq-icon-q16.png");
-  padding-right: 4px;
-}
-
-details > p::before {
-  content: url('./assets/images/faq-icon-a16.png');
-  padding-right: 4px;
-  padding-left: 16px;
-}
-
 details:hover {
   background-color: black;
   color: white;
@@ -44,11 +33,11 @@ details:hover {
 
 </style>
   <link rel="stylesheet" href="./css/desktop.css?v=claudia1">
+  <link rel="stylesheet" href="./css/chapters.css?v=1">
 </head>
 <body class="desk sheet">
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
     <filter id="sky" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"> <feColorMatrix type="matrix" values=" 1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 4 0 -1 0 -1.95"/> </filter>
-    <filter id="mascot" color-interpolation-filters="sRGB"> <feColorMatrix values="-.02 0 1.02 0 0 1.16 0 -.16 0 0 1.58 0 -.58 0 0 0 0 0 1 0"/> </filter>
     <filter id="glyph" color-interpolation-filters="sRGB"> <feColorMatrix values=".19 0 .81 0 0 .73 0 .27 0 0 .92 0 .08 0 0 0 0 0 1 0"/> </filter>
   </defs></svg>
   <header class="system-bar">
@@ -57,12 +46,13 @@ details:hover {
   </header>
     <div class="container">
         <div class="navbar">
-        	<a href="index.html"><img src="./assets/gif/back.gif"> Go Back!</a><br><br>
-        	<center>
+            <a href="index.html"><span class="nav-clip" aria-hidden="true"></span> Home</a><br><br>
+            <center>
+            <img class="chapter-portrait" src="./assets/chapters/checklist.webp" alt="Claudia looking down" style="--focus:48%">
           <p>Claudia's Notepad</p>
           <p>Instructions for tomorrow, in case we have to start from the beginning.</p>
-        	</center>
-        	</div>
+            </center>
+            </div>
 
         <div class="content-wrapper" style="height:100%;">
             <div class="content"><h1 class="doc-caption">Replay notes</h1>
@@ -80,17 +70,17 @@ details:hover {
 
               <details name="faq">
                 <summary>Write the order down</summary>
-                <p>Start with the earliest block. Keep the position of each transaction inside it, then read the instructions in execution order. A timestamp can give two events the same second. If I left and came back in that second, the difference matters.</p>
+                <p>Start with the earliest block. Keep the position of each transaction inside it, then read the instructions in execution order. A timestamp can give two events the same second. If your balance reached zero and rose again in two separate transactions that second, the order matters.</p>
               </details>
 
               <details name="faq">
-                <summary>Count the pockets, then the coat</summary>
-                <p>A wallet might hold the same token in several accounts. Moving everything between two of them can make one account look empty. Check the whole wallet before telling me that <i>you</i> left.</p>
+                <summary>Check every account the wallet owns</summary>
+                <p>A wallet might hold the same token in several accounts. Moving everything between two of them can make one account look empty. Compare the total across all of them immediately before and after a successful transaction. If an older account is missing from the archive, mark the result as uncertain.</p>
               </details>
 
               <details name="faq">
                 <summary>A test with two empty desks</summary>
-                <p>Pick a final block and give two readers the same rules. Ask them to write down the first meeting, each departure and each return. If they disagree, find the earliest transaction where their lists diverge. Save the signature. That's where the interesting questions begin.</p>
+                <p>Write down the finalized slot, blockhash and rule version. Give that same stopping point and those rules to two readers. Ask them to write down the first meeting, each departure and each return. If they disagree, find the earliest transaction where their lists diverge. Save the signature. You can find the full test in <a href="./articles/entries/reading-smart-contracts/">Two machines, one memory?</a></p>
               </details>
 
 

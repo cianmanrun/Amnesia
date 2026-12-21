@@ -20,22 +20,28 @@
 </style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="../css/desktop.css?v=claudia1">
+  <link rel="stylesheet" href="../css/chapters.css?v=1">
 </head>
 <body class="desk screen">
-  <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
-    <filter id="mascot" color-interpolation-filters="sRGB"> <feColorMatrix values="-.02 0 1.02 0 0 1.16 0 -.16 0 0 1.58 0 -.58 0 0 0 0 0 1 0"/> </filter>
-  </defs></svg>
-  <img class="blob" src="../assets/images/fattoo.png">
+  <img class="blob" src="../assets/chapters/caller.webp" alt="Claudia wearing a headset" style="--focus:50%">
   <div class="title">☎ Call Claudia</div>
-  <input id="num" placeholder="dial a number...">
+  <input id="num" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Four-digit time" placeholder="Try 2359 or 0000">
   <br>
   <button id="call">Call</button>
-  <p id="msg"></p>
+  <p id="msg" role="status"></p>
 <script>
-  document.getElementById('call').addEventListener('click', function(){
+  const number = document.getElementById('num');
+  const notes = {
+    '2359': 'One minute left. Tell me your name again.',
+    '0000': 'Hi, I’m Claudia. Have we met?',
+    '0001': 'Your address looks familiar. Give me a minute.'
+  };
+  function reply() {
     document.getElementById('msg').textContent =
-      "Hi, it's Claudia. If we've met before, please start at the beginning. ♡";
-  });
+      notes[number.value.trim()] || 'Hi, it’s Claudia. If we’ve met before, start at the beginning.';
+  }
+  document.getElementById('call').addEventListener('click', reply);
+  number.addEventListener('keydown', e => { if (e.key === 'Enter') reply(); });
 </script>
 </body>
 </html>
