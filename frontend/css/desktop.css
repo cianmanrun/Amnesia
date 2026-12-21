@@ -104,9 +104,11 @@ body.desk .system-bar a:hover,body.desk .system-bar a[aria-current] {background:
   border-radius:0!important;box-shadow:var(--inset);padding:5px 7px!important;font:12px/16px var(--mono)!important}
 .desk .navbar img {max-width:100%;object-fit:contain}
 .desk.home .content>h1 {text-align:left!important}
-.desk.home .bio {gap:16px;align-items:flex-start;margin-bottom:15px;flex-direction:row-reverse}
-.desk.home .bio>div:first-child {flex:1;min-width:0}
-.desk.home .bio>div:last-child {flex:0 0 116px}
+.desk.home .bio {display:grid;grid-template-columns:116px minmax(0,1fr);gap:0 16px;align-items:start;margin-bottom:15px}
+.desk.home .bio>div:first-child {grid-area:1/2;min-width:0}
+.desk.home .bio .memory-letter {grid-column:1/-1;min-width:0;margin-top:4px;font:13px/1.5 var(--ui)}
+.desk.home .bio .memory-letter .icon-container {width:100%;margin-top:12px}
+.desk.home .bio>div:last-child {grid-area:1/1}
 .desk.home .bio img[alt="Claudia"] {width:116px;height:116px;padding:9px!important;
   background:var(--field);border:1px solid var(--hi);box-shadow:var(--inset)}
 .desk.home .bio>div:last-child p {margin:6px auto;font:11px/1.4 var(--ui)!important;color:var(--muted)}
@@ -226,8 +228,7 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
 .desk.screen a {text-align:left;padding:5px 8px;border-bottom:1px dotted var(--line)}
 @media(max-width:1150px){
   .desk.home>.container {width:97%;gap:9px;grid-template-columns:215px minmax(0,1fr) 204px}
-  .desk.home .bio {gap:10px}
-  .desk.home .bio>div:last-child {flex-basis:88px}
+  .desk.home .bio {grid-template-columns:88px minmax(0,1fr);column-gap:10px}
   .desk.home .bio img[alt="Claudia"] {width:88px;height:88px}
   .desk.home .nice-box {margin:8px 3px}
   .desk.home .content-wrapper>.content {padding:12px}
@@ -246,9 +247,9 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
 }
 @media(max-width:820px){
   .desk.home .bio {display:grid;grid-template-columns:1fr 82px}
-  .desk.home .bio>div:first-child {min-width:0}
+  .desk.home .bio>div:first-child {grid-area:1/1}
+  .desk.home .bio>div:last-child {grid-area:1/2}
   .desk.home .bio img[alt="Claudia"] {width:80px;height:80px}
-  .desk.home .bio .icon-container {width:calc(100% + 92px);margin-top:12px}
   .desk .system-bar {flex-direction:column;gap:5px;align-items:start;padding:6px 10px 8px}
   .desk .system-bar nav {gap:8px;flex-wrap:wrap}
   .desk .system-bar nav a {font-size:12px}
@@ -275,7 +276,7 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
 @media(max-width:590px){
   .desk.home .content-wrapper>.content {padding:10px}
   .desk.home h1 {font-size:19px}
-  .desk.home .bio>div>div[style*="font-family"] {font-size:12px!important}
+  .desk.home .bio>div>div[style*="font-family"],.desk.home .bio .memory-letter {font-size:12px!important}
   .desk.home .icon-container {gap:4px;font-size:10px}
   .desk.home .bio .icon-container a {font-size:10px;white-space:nowrap}
   .desk.home .cool-pattern+.invertable-border img {max-width:32px}
@@ -298,7 +299,6 @@ body.desk.screen {padding:8px;text-align:center;font:12px/1.4 var(--ui)}
   .desk.home .phone-container {zoom:.53}
   .desk.home .bio {grid-template-columns:1fr 64px}
   .desk.home .bio img[alt="Claudia"] {width:63px;height:63px}
-  .desk.home .bio .icon-container {width:calc(100% + 74px)}
   .desk.home .bio .icon-container a {font-size:9px}
   .desk.home .bio .icon-container {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
